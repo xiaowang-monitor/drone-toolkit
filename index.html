@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>无人机外贸作战台 V4</title>
+<style>
+:root{--blue:#1a5fa8;--navy:#0f3d75;--ink:#22303e;--line:#dfe9f3;--bg:#f2f6fb}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.7;padding:0 0 76px}
+header{position:sticky;top:0;z-index:25;background:var(--navy);color:#fff;padding:10px 16px;display:flex;align-items:center;justify-content:space-between}
+header h1{font-size:16px;font-weight:700}header span{font-size:11px;opacity:.8}
+/* 全局搜索条 */
+#sbar{position:sticky;top:44px;z-index:24;background:#fff;border-bottom:1px solid var(--line);padding:8px 14px}
+#q{width:100%;padding:9px 14px;border:1.5px solid var(--line);border-radius:20px;font-size:14px;outline:none}
+#q:focus{border-color:var(--blue)}
+#scnt{font-size:12px;color:#7a8ca0;margin-top:4px}
+#schips{display:flex;gap:6px;flex-wrap:wrap;margin-top:5px}
+#schips button{border:1px solid var(--blue);background:#eaf4ff;color:var(--blue);border-radius:14px;font-size:12px;padding:3px 10px;cursor:pointer}
+mark{background:#ffe08a;color:#5a4200;border-radius:3px;padding:0 1px}
+.page{display:none;padding:14px 14px 20px;max-width:760px;margin:0 auto}.page.on{display:block}
+h2.sec{font-size:17px;color:var(--navy);margin:20px 0 8px;padding-left:10px;border-left:4px solid var(--blue)}
+h3.sub{font-size:15px;color:#2c5f96;margin:16px 0 6px}
+p{margin:6px 0}
+.box{border-radius:10px;padding:12px 14px;margin:10px 0;border:1px solid;background:#fff}
+.box b.t{display:block;font-size:14px;margin-bottom:4px}
+.tip{background:#eaf4ff;border-color:#bcd8f5}.tip b.t{color:#1a5fa8}
+.key{background:#f0faf0;border-color:#bfe3bf}.key b.t{color:#2c7a2c}
+.warn{background:#fff3f0;border-color:#f5c4b8}.warn b.t{color:#c0392b}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:10px 0;border-radius:8px;border:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;font-size:12.5px;background:#fff;min-width:500px}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:#e8f1fa;color:#14497f;white-space:nowrap}
+ul,ol{margin:6px 0 6px 20px}li{margin:4px 0}
+.msg{background:#fff;border:1px solid var(--line);border-radius:10px;margin:10px 0;overflow:hidden}
+.msg .bar{display:flex;justify-content:space-between;align-items:center;background:#eef4fa;padding:6px 12px}
+.msg .bar .lb{font-size:12px;font-weight:700;color:#14497f}
+.msg .bar .note{font-size:11.5px;color:#7a8ca0;margin-left:8px;font-weight:400}
+.msg .cp{border:none;background:var(--blue);color:#fff;font-size:12px;border-radius:6px;padding:4px 12px;cursor:pointer;flex:none}
+.msg .cp.ok{background:#2c7a2c}
+.msg .txt{padding:9px 13px 5px;font-size:14px;white-space:pre-wrap;user-select:text}
+.msg .cn{padding:2px 13px 6px;font-size:12.5px;color:#5c6b7a;background:#f7fafd;border-top:1px dashed var(--line)}
+.msg .cn b{color:#14497f}
+.msg .hook{padding:2px 13px 9px;font-size:12.5px;color:#8a6d1f}
+.scn{font-size:13.5px;font-weight:700;color:#14497f;margin:14px 0 2px}
+.scn small{font-weight:400;color:#7a8ca0}
+.card{border:2px solid var(--blue);border-radius:12px;background:#fff;padding:14px;margin:12px 0}
+.card h3{color:var(--blue);font-size:15px;margin-bottom:6px}
+.card .tag{display:inline-block;background:var(--navy);color:#fff;font-size:11px;border-radius:4px;padding:1px 7px;margin-bottom:6px}
+.step{display:flex;gap:10px;margin:12px 0}
+.step .no{flex:none;width:34px;height:34px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:15px}
+.step .bd{flex:1;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 13px}
+.step .bd b.tt{color:#14497f}
+.sig{display:inline-block;background:#f0faf0;border:1px solid #bfe3bf;color:#2c7a2c;font-size:12px;border-radius:6px;padding:2px 8px;margin:2px 3px 2px 0}
+.chk{list-style:none;margin:8px 0}
+.chk li{padding-left:26px;position:relative;margin:6px 0}
+.chk li::before{content:"☐";position:absolute;left:2px;color:var(--blue);font-size:16px}
+nav#bar{position:fixed;bottom:0;left:0;right:0;background:var(--navy);display:flex;z-index:30;padding-bottom:env(safe-area-inset-bottom)}
+nav#bar button{flex:1;background:none;border:none;color:#bcd3ee;font-size:11.5px;padding:9px 0 11px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
+nav#bar button i{font-style:normal;font-size:18px}
+nav#bar button.on{color:#fff;background:#1a5fa8}
+.hide{display:none!important}
+@media print{nav#bar,#sbar{display:none}body{padding-bottom:0}.page{display:block!important}}
+</style>
+</head>
+<body>
+<header><h1>⚡ 无人机外贸作战台 V4</h1><span>每条都配中文释义</span></header>
+
+<div id="sbar">
+<input id="q" type="search" placeholder="🔍 输入客户原话/关键词，全库搜索并高亮">
+<div id="scnt"></div>
+<div id="schips"></div>
+</div>
+
+<!-- ============ Tab1 客户旅程 ============ -->
+<section class="page on" id="p1">
+<h2 class="sec">客户旅程七步 SOP</h2>
+
+<div class="step blk"><div class="no">1</div><div class="bd"><b class="tt">首响（收到询盘 ≤30 分钟）</b><br>
+<b>动作</b>：不报价！先确认收到＋抛 3 个问题（用途/数量/目的国）。<br>
+<b>信号</b>：当天回复＝高意向；48h 不回→跟进模板 T6。<br>
+<b>红线</b>：报价前先核机型合规＋收款国别。</div></div>
+
+<div class="step blk"><div class="no">2</div><div class="bd"><b class="tt">需求摸底（1~3 轮）</b><br>
+<b>动作</b>：九问摸底，重点抓<b>数量、预算、交期</b>；判断客户类型（分销/终端/集成商/个人）。<br>
+<b>信号</b>：主动给数量和目标价＝进入报价。</div></div>
+
+<div class="step blk"><div class="no">3</div><div class="bd"><b class="tt">报价＋样品引导（24h 内）</b><br>
+<b>动作</b>：阶梯三档＋样品价单列；报价必带"先拿样品测试，差价抵大货"。<br>
+<b>红线</b>：过一遍报价前打勾清单。<br>
+<b>信号</b>：问付款/要 PI/问交期＝成交信号。</div></div>
+
+<div class="step blk"><div class="no">4</div><div class="bd"><b class="tt">样品阶段（3~30 天）</b><br>
+<b>动作</b>：全款→3~5 天发→D+3 查物流→D+7 问测试→D+14 大货报价→D+30 抵扣催单。<br>
+<b>关键</b>：提前告知"样品也要办 LOC/EAC"。<br>
+<b>信号</b>：反馈测试数据/提改进意见＝认真买家。</div></div>
+
+<div class="step blk"><div class="no">5</div><div class="bd"><b class="tt">谈判收口</b><br>
+<b>动作</b>：砍价按让步筹码顺序（阶梯档→备件→贴标→抵扣，最后才降价）。<br>
+<b>底线</b>：首单 30/70 不让；敏感机型必须签用途声明。</div></div>
+
+<div class="step blk"><div class="no">6</div><div class="bd"><b class="tt">成交交货</b><br>
+<b>动作</b>：PI→定金→排产→全检视频→尾款→送货代仓签《交接单》→单证随货。<br>
+<b>关键</b>：交接单双方签字留档＝风险转移凭证。</div></div>
+
+<div class="step blk"><div class="no">7</div><div class="bd"><b class="tt">返单与转介绍</b><br>
+<b>动作</b>：D+30 回访→D+45 推补货→季度推年单（锁价＋区域保护）。<br>
+<b>话术</b>：见模板库 T7。</div></div>
+
+<h2 class="sec">成交信号对照表（看到就做）</h2>
+<div class="tw blk"><table>
+<tr><th>客户说/做</th><th>含义</th><th>立刻动作</th></tr>
+<tr><td>问付款方式/银行信息</td><td>准备付钱</td><td>当天发 PI＋收款账户</td></tr>
+<tr><td>要 PI / 形式发票</td><td>走内部审批</td><td>1 小时内给</td></tr>
+<tr><td>问具体交期/库存</td><td>排采购计划</td><td>给准数＋定金锁产线</td></tr>
+<tr><td>给货代联系方式</td><td>物流落地中</td><td>直接对接约提货</td></tr>
+<tr><td>砍价细节</td><td>已决定买</td><td>阶梯档收口</td></tr>
+<tr><td>要视频验货/验厂</td><td>大额认真买家</td><td>立刻安排给排期</td></tr>
+<tr><td>"要和老板商量"</td><td>临门一脚</td><td>给一页对比表帮他汇报</td></tr>
+<tr><td>问包装尺寸/体积重</td><td>在算运费</td><td>秒给数据＋推荐货代</td></tr>
+</table></div>
+
+<h2 class="sec">报价前 · 红线自检</h2>
+<ul class="chk blk">
+<li>机型不在两用物项管制清单？（高性能/长航时/大载重/高分辨率红外→先评估）</li>
+<li>用途明确民用？（模糊→要《最终用途声明》）</li>
+<li>俄客户：收款银行已过制裁核验？</li>
+<li>报价写明：不含税、不含出口报关/国际运费/目的国税费？</li>
+<li>有效期 15 天＋汇率基准已写？</li>
+</ul>
+
+<h2 class="sec">发货前 · 红线自检</h2>
+<ul class="chk blk">
+<li>定金到账？尾款已在签收前收齐？</li>
+<li>全检视频已发客户并获确认？</li>
+<li>电池附 UN38.3/MSDS？防短路包装？</li>
+<li>唛头/俄诚实标签要求书面确认？</li>
+<li>《交接单》两份双方签字？</li>
+<li>单证齐：装箱单/发票/参数表/电池报告？</li>
+</ul>
+
+<h2 class="sec">跟进节拍总表</h2>
+<div class="tw blk"><table>
+<tr><th>阶段</th><th>时点</th><th>发什么</th></tr>
+<tr><td>报价后</td><td>+24h/+48h/+5天/+10天</td><td>确认→案例→限时激励→换角度（模板 T6）</td></tr>
+<tr><td>样品后</td><td>D+3/+7/+14/+30</td><td>物流→测试→大货报价→抵扣催单</td></tr>
+<tr><td>签收后</td><td>D+30/+45</td><td>回访→补货推荐</td></tr>
+<tr><td>长期</td><td>每月 1 次</td><td>轻触达（新品/促销/节日问候）</td></tr>
+</table></div>
+<div class="box tip blk"><b class="t">⏰ 时差与渠道</b>
+莫斯科 UTC+3 / 迪拜 UTC+4：北京时间 <b>15:00 后</b>发正式内容。俄 Telegram、阿 WhatsApp。周五下午与周日上午不打扰阿方；避俄罗斯 1/1~1/8 长假；斋月前 3~4 周锁单。</div>
+</section>
+
+<!-- ============ Tab2 快答库 ============ -->
+<section class="page" id="p2">
+<div class="box tip blk"><b class="t">用法</b>客户说了类似的话 → 找到场景 → 点"复制"外语原文直接发。<span style="color:#8a6d1f">浅灰底是中文释义，黄色高亮是搜索命中。</span></div>
+
+<h2 class="sec">A · 开场与询盘</h2>
+
+<div class="scn blk">客户只发来 "Hello / Hi" <small>（没有任何具体信息）</small></div>
+<div class="msg blk"><div class="bar"><span class="lb">EN 回复<span class="note">开场三问，不报价</span></span><button class="cp" onclick="copyMsg(this)">复制</button></div>
+<div class="txt">Hello! Thanks for reaching out. To recommend the right model and give you an accurate price, could you tell me: 1) What is the drone for — inspection, delivery, agriculture, or resale? 2) How many units do you plan to order first? 3) Which country will they be used in?</div>
+<div class="cn"><b>中文释义：</b>你好！为了推荐合适机型并给出准确价格，请告诉我：1）无人机用途——巡检/运输/农业/转售？2）首批计划多少台？3）在哪个国家使用？</div></div>
+
+<div class="scn blk">客户发一张图片/型号问 "Do you have this?" <small>（图片找货）</small></div>
+<div class="msg blk"><div class="bar"><span class="lb">EN 回复<span class="note">有就报价，没有就替代</span></span><button class="cp" onclick="copyMsg(this)">复制</button></div>
+<div class="txt">Yes, we can supply this one / a model with the same specs. Quick check before I quote: what quantity are you looking at, and when do you need delivery? I'll send you our price together with full specs today.</div>
+<div class="cn"><b>中文释义：</b>有，这款/同规格机型我们能供。报价前快速确认：您要多少台？什么时间要？今天把报价和完整参数发您。</div>
+<div class="hook"><b>钩子：</b>没货时接一句"We can also offer this alternative with better specs"（我们还有参数更好的替代款），把话接住不冷场。</div></div>
+
+<div class="scn blk">"Do you have DJI / Mavic / 其他品牌?" <small>（要别家品牌）</small></div>
+<div class="msg blk"><div class="bar"><span class="lb">EN 回复<span class="note">代采优势转单</span></span><button class="cp" onclick="copyMsg(this)">复制</button></div>
+<div class="txt">We mainly supply our own factory line, but we also do sourcing service for other brands in China. Tell me the exact model and quantity, I'll check availability and price for you within 2 days. By the way, for the same budget our own models often give you better specs and margin — happy to show a comparison.</div>
+<div class="cn"><b>中文释义：</b>我们主供自有工厂产品线，也可以帮您在中国代采其他品牌。告诉我具体型号和数量，2 天内给您查货和价格。顺便说，同样的预算我们自有款往往参数更好、利润更高——可以发对比给您看。</div>
+<div class="hook"><b>钩子：</b>顺势把客户引到自有产品比价，两条腿走路。</div></div>
+
+<div class="scn blk">"What is your MOQ?" <small>（起订量）</small></div>
+<div class="msg blk"><div class="bar"><span class="lb">EN 回复</span><button class="cp" onclick="copyMsg(this)">复制</button></div>
+<div class="txt">No strict MOQ. For testing you can start with 1-2 sample units (factory ships directly to you, ready in 3-5 days). Bulk orders of 20+ units get better tier pricing and are delivered ex-works in China for your forwarder to pick up.</div>
+<div class="cn"><b>中文释义：</b>没有严格起订量。测试可先拿 1-2 台样品（工厂直发您，3-5 天发出）；20 台以上大货有阶梯价，中国工厂交货，您的货代来提货。</div></div>
+
+<div class="scn blk">"Send me your catalog / price list" <small>（要目录）</small></div>
+<div class="msg blk"><div class="bar"><span class="lb">EN 回复<span class="note">给目录但不放走主导权</span></span><button class="cp" onclick="copyMsg(this)">复制</button></div>
+<div class="txt">Sure, here is our catalog with specs. Prices depend on quantity, so may I know your target models and quantity? I'll mark the 2-3 best sellers for your market in the file to save your time.</div>
+<div class="cn"><b>中文释义：</b>目录和参数发您。价格按数量走，方便告知目标机型和数量吗？我会在文件里标出您市场最畅销的 2-3 款，帮您省时间。</div>
+<div class="hook"><b>钩子：</b>"帮您标畅销款"制造二次接触理由。</div></div>
+
+<div class="scn blk">"I am a personal user, can I buy 1 unit?" <small>（个人买家）</small></div>
+<div class="msg blk"><div class="bar"><span class="lb">EN 回复<span class="note">接住但不偏离主业</span></span><button class="cp" onclick="copyMsg(this)">复制</button></div>
+<div class="txt">Yes, we can sell 1 unit as a sample. But please note you'll need to handle import clearance yourself, and in your country drones over 250g must be registered before flying. If you plan to resell later, we have dealer pricing from 5 units.</div>
+<div class="cn"><b>中文释义：</b>可以按样品价卖 1 台。但请注意您需要自己处理进口清关，且贵国 250g 以上无人机飞行前必须登记。如果之后想转售，5 台起有经销价。</div></div>
+
+<div class="scn blk">"Are you a factory or trading company?" <small>（查资质）</small></div>
+<div class="msg blk"><div class="bar"><span class="lb">EN 回复</span><button class="cp" onclick="copyMsg(this)">复制</button></div>
+<div class="txt">We are a China-based sourcing company working directly with certified factories. For every order we do 100% pre-shipment inspection with video confirmation, so you get factory price plus a quality gate in China. Welcome to visit us or do a video factory tour anytime.</div>
+<div class="cn"><b>中文释义：</b>我们是中国本地代采公司，与认证工厂直接合作。每单发货前 100% 全检并视频确认，您拿到的是工厂价加一道中国质检关口。欢迎来考察或随时视频验厂。</div></div>
+
+<h2 class="sec">B · 产品与参数</h2>
+
+<div class="scn blk">"Which model do you recommend for us?" <small>（选型）</small></div>
+<div class="msg blk"><div class="bar"><span class="lb">EN 回复<span class="note">按场景给方案</span></span><button class="cp" onclick="copyMsg(this)">复制</button></div>
+<div class="txt">Depends on the job: for long-range inspection — M20 (24km range, 18m/s, 1.4G link over 20km); for harsh weather — Z50 (-20°C to 65°C, IP54); for surveillance payload — our 200/220/400mm ball cameras with C-series gimbals; for fixed-wing patrol — 3kg, 30min endurance, catapult launch. Tell me your use case and budget per unit, I'll match 2-3 options.</div>
+<div class="cn"><b>中文释义：</b>看用途：长距巡检选 M20（航程 24km、18m/s、1.4G 图传 20km+）；恶劣环境选 Z50（-20~65℃、IP54）；监控吊舱选 200/220/400mm 球机配 C 系列云台；固定翼巡逻选 3kg、续航 30 分钟、弹射起飞款。告诉我场景和单台预算，给您配 2-3 个方案。</div>
+<div class="hook"><b>钩子：</b>让客户报单台预算，直接筛掉无效需求。</div></div>
+
+<div class="scn blk">"How long can it fly? Video range?" <small>（续航/图传）</small></div>
+<div class="msg blk"><div class="bar"><span class="lb">EN 回复<span class="note">给参数+给场景</span></span><button class="cp" onclick="copyMsg(this)">复制</button></div>
+<div class="txt">M20: about 40-45 min flight time per battery, 1.4GHz link stable over 20km, hot-swappable 7500mAh batteries. Fixed-wing: 30 min cruise at 60-70 km/h. Ball cameras hover over 4 minutes tethered. For your operation, what distance do you actually need to cover? That decides the model.</div>
+<div class="cn"><b>中文释义：</b>M20 单电池约 40-45 分钟，1.4G 图传 20km+ 稳定，7500mAh 电池可热插拔。固定翼 30 分钟巡航、时速 60-70km。球机系留悬停 4 分钟以上。您实际作业距离是多少？这决定选型。</div></div>
+
+<div class="scn blk">"What's in the box? RTF or PNP?" <small>（包装内容）</small></div>
+<div class="msg blk"><div class="bar"><span class="lb">EN 回复</span><button class="cp" onclick="copyMsg(this)">复制</button></div>
+<div class="txt">Standard kit is RTF — ready to fly: aircraft, controller, battery, charger and basic tools in a hard case. Spare batteries, extra props and FPV goggles can be added as a package with better pricing. Want me to send the packing list photo of this model?</div>
+<div class="cn"><b>中文释义：</b>标配是 RTF 到手即飞：整机、遥控器、电池、充电器、基础工具，硬壳箱装。备用电池、备用桨、FPV 眼镜可打包加购更划算。需要我发这款的装箱清单照片吗？</div></div>
+
+<div class="scn blk">"How much payload can it carry?" <small>（载重）</small></div>
+<div class="msg blk"><div class="bar"><span class="lb">EN 回复<span class="note">按实际型号查手册替换数字</span></span><button class="cp" onclick="copyMsg(this)">复制</button></div>
+<div class="txt">For this model the recommended payload is [X] kg — beyond that, flight time drops and warranty doesn't cover motor damage. What do you plan to mount — camera, gimbal, or delivery box? I can match a model with the right capacity.</div>
+<div class="cn"><b>中文释义：</b>这款建议载重 [X] 公斤——超载续航会下降，电机损坏不在质保内。您打算挂什么——相机、云台还是货箱？我按载重帮您匹配机型。</div>
+<div class="hook"><b>钩子：</b>反问挂载物，切入吊舱/配件加购。</div></div>
+
+<div class="scn blk">"Is it waterproof? Temperature range?" <small>（防护等级）</small></div>
+<div class="msg blk"><div class="bar"><span class="lb">EN 回复</span><button class="cp" onclick="copyMsg(this)">复制</button></div>
+<div class="txt">Z50 is IP54 rated and works from -20°C to +65°C — fine for desert heat and Russian winter. M20 works -10°C to +40°C. Neither is for heavy rain flight. Where will it operate? I'll confirm the right one for your climate.</div>
+<div class="cn"><b>中文释义：</b>Z50 是 IP54 防护，-20~65℃ 工作——沙漠高温和俄罗斯寒冬都能扛。M20 是 -10~40℃。两款都不能在大雨中飞。您在什么环境作业？我按气候确认机型。</div></div>
+
+<div class="scn blk">"Does the app support Russian / Arabic?" <small>（App 语言）</small></div>
+<div class="msg blk"><div class="bar"><span class="lb">EN 回复<span class="note">不确定就承诺确认</span></span><button class="cp" onclick="copyMsg(this)">复制</button></div>
+<div class="txt">The app supports English and Chinese by default. Let me confirm Russian/Arabic support with the factory today and get back to you with a screenshot. If it's not built in, our team can provide you a step-by-step setup guide in your language.</div>
+<div class="cn"><b>中文释义：</b>App 默认支持英文和中文。我今天和工厂确认俄语/阿语支持，给您发截图确认。如果内置没有，我们团队可以提供您母语的图文设置指南。</div></div>
+
+<div class="scn blk">"Can you put our logo / custom color?" <small>（定制）</small></div>
+<div class="msg blk"><div class="bar"><span class="lb">EN 回复</span><button class="cp" onclick="copyMsg(this)">复制</button></div>
+<div class="txt">Yes — logo printing and custom color are available for bulk orders (usually 50+ units, small setup fee may apply). For sample units we keep standard color so you test faster. What's your brand name? I'll send you a mock-up.</div>
+<div class="cn"><b>中文释义：</b>可以——大货（通常 50 台起）支持印 logo 和定制颜色，可能有少量开版费。样品保持标准色以便更快测试。您的品牌叫什么？我做个效果图发您。</div></div>
+
+<div class="scn blk">"Does it work with ELRS / open-source FC?" <small>（FPV 玩家/集成商）</small></div>
+<div class="msg blk"><div class="bar"><span class="lb">EN 回复<span class="note">用手册真实件号</span></span><button class="cp" onclick="copyMsg(this)">复制</button></div>
+<div class="txt">Yes. Our FPV line uses F405 V3 flight controller, ELRS receivers (2.4G), 6S batteries from 1350mAh 135C up to 193.5mAh, and 60A/70A/120A ESCs. Motors: 1505 4500KV / 1404 4600KV. Full parts list with prices available — shall I send it?</div>
+<div class="cn"><b>中文释义：</b>支持。我们 FPV 线用 F405 V3 飞控、ELRS 2.4G 接收机、6S 电池 1350mAh 135C 到 193.5mAh、60A/70A/120A 电调。电机 1505 4500KV / 1404 4600KV。全套配件价目表可以发您，要吗？</div></div>
+
+<div class="scn blk">"Battery life cycles? Charging time?" <small>（电池细节）</small></div>
+<div class="msg blk"><div class="bar"><span class="lb">EN 回复<span class="note">数字按实际型号核对</span></span><button class="cp" onclick="copyMsg(this)">复制</button></div>
+<div class="txt">Smart batteries are rated for 300+ cycles at 80% capacity. Full charge takes about 60-90 min with the standard charger; fast charger available as accessory. We recommend ordering at least 3 batteries per drone for continuous operation. Batteries ship with UN38.3 and MSDS certificates.</div>
+<div class="cn"><b>中文释义：</b>智能电池额定 300 次循环以上（80% 容量保持）。标配充电器充满约 60-90 分钟，快充可作配件加购。建议每台机至少配 3 块电池连续作业。电池随附 UN38.3 和 MSDS 证书。</div></div>
+
+<div class="scn blk">"Do you sell spare parts?" <small>（配件）</small></div>
+<div class="msg blk"><div class="bar"><span class="lb">EN 回复<span class="note">配件是复购金矿</span></span><button class="cp" onclick="copyMsg(this)">复制</button></div>
+<div class="txt">Yes — full spare parts: props, motors, ESCs, arms, gimbals (C01 Pro / C11 / C12 / C13 / C14 series), controllers (T0 to T20), batteries of all sizes, even fiber-optic kits. Most distributors add a 10-15% parts package to every bulk order. Shall I build a spare parts bundle matching your models?</div>
+<div class="cn"><b>中文释义：</b>有——全套配件：桨叶、电机、电调、机臂、云台（C01 Pro/C11/C12/C13/C14 系列）、遥控器（T0 到 T20）、各尺寸电池，甚至光纤套件。大多数分销商每单大货会加 10-15% 的配件包。需要我按您的机型配一个备件包吗？</div>
+<div class="hook"><b>钩子：</b>主动配备件包，提高客单价还显得专业。</div></div>
+
+<h2 class="sec">C · 样品阶段</h2>
+
+<div class="scn blk">"Can you send samples directly to us?" <small>（样品直发）</small></div>
+<div class="msg blk"><div class="bar"><span class="lb">EN 回复<span class="note">双轨模式核心话术</span></span><button class="cp" onclick="copyMsg(this)">复制</button></div>
+<div class="txt">Yes. For testing, the factory ships 1-2 sample units directly to your address — full payment, dispatched in 3-5 days with tracking. The sample price difference is credited to your bulk order. Bulk orders are delivered ex-works in China to your own forwarder. Which address should I check the shipping cost for?</div>
+<div class="cn"><b>中文释义：</b>可以。测试用的 1-2 台样品由工厂直发您地址——全款预付、3-5 天发出、有物流单号，样品差价可抵大货。大货则是中国工厂交货，由您自己的货代处理。发哪个地址？我先帮您查运费。</div></div>
+
+<div class="scn blk">"Sample price is high / why pay for samples?" <small>（样品价质疑）</small></div>
+<div class="msg blk"><div class="bar"><span class="lb">EN 回复<span class="note">差价抵扣是王牌</span></span><button class="cp" onclick="copyMsg(this)">复制</button></div>
+<div class="txt">The sample includes factory-direct express shipping and full testing before dispatch — that's why it's higher than bulk price. Good news: the difference between sample price and bulk price will be fully credited when you place the bulk order. So if testing goes well, the sample effectively costs you nothing. When do you plan to evaluate it?</div>
+<div class="cn"><b>中文释义：</b>样品价包含工厂直发快递费和发货前全检，所以比大货价高。好消息：样品与大货的差价会在您下大货时全额抵扣。也就是说测试顺利的话，样品等于免费。您计划什么时候评估？</div></div>
+
+<div class="scn blk">"Can I get free samples?" <small>（要免费样品）</small></div>
+<div class="msg blk"><div class="bar"><span class="lb">EN 回复<span class="note">婉拒+给替代方案</span></span><button class="cp" onclick="copyMsg(this)">复制</button></div>
+<div class="txt">We don't offer free samples because international express and battery shipping cost is significant. But two alternatives: 1) sample cost is credited to your bulk order; 2) if you order 2 samples, we discount the second by 50%. Most of our long-term partners started with option 1.</div>
+<div class="cn"><b>中文释义：</b>不提供免费样品，国际快递和电池运输成本不低。但有两个替代方案：1）样品费抵扣大货；2）拿 2 台样品第二台半价。我们长期伙伴大多从方案 1 开始的。</div></div>
+
+<div class="scn blk">"Sample shipping cost is too high" <small>（样品运费贵）</small></div>
+<div class="msg blk"><div class="bar"><span class="lb">EN 回复</span><button class="cp" onclick="copyMsg(this)">复制</button></div>
+<div class="txt">I understand — batteries need special DG packaging which adds cost. Two ways to reduce it: combine 2 models in one shipment, or if you have a forwarder in China we can deliver to them with domestic shipping only. Which works better for you?</div>
+<div class="cn"><b>中文释义：</b>理解——电池需要危险品包装所以成本高。两个省钱办法：两款合发一票，或者您在中国有货代的话，国内段运费我们送到他仓库就行。哪个更适合您？</div></div>
+
+<div class="scn blk">"Sample is stuck in customs" <small>（样品清关卡住）</small></div>
+<div class="msg blk"><div class="bar"><span class="lb">EN 回复<span class="note">先给资料再定责任</span></span><button class="cp" onclick="copyMsg(this)">复制</button></div>
+<div class="txt">Sorry to hear that. Please send me a photo of what customs is asking for — usually they need the invoice, specs sheet, or battery certificate (UN38.3/MSDS). We'll prepare any document from our side within 24 hours. Note: import clearance and local certificates (LOC/EAC) are on the buyer's side as agreed, but we fully support you with paperwork.</div>
+<div class="cn"><b>中文释义：</b>抱歉听到这个。请把海关要求的材料拍照发我——通常要发票、参数表或电池证书（UN38.3/MSDS）。我们这边 24 小时内备好任何文件。提醒一下：进口清关和当地认证（LOC/EAC）按约定由买方负责，但文件上我们全力配合。</div></div>
+
+<div class="scn blk">"Sample test failed / not what we expected" <small>（测试不满意）</small></div>
+<div class="msg blk"><div class="bar"><span class="lb">EN 回复<span class="note">别慌，挖原因换方案</span></span><button class="cp" onclick="copyMsg(this)">复制</button></div>
+<div class="txt">Thank you for the honest feedback — that's exactly why we test with samples before bulk. Could you tell me what didn't work: range, camera, battery, or something else? In many cases it's a configuration issue we can fix remotely, or we have another model that fits your requirement better. May I see a video of the problem?</div>
+<div class="cn"><b>中文释义：</b>感谢坦诚反馈——这正是大货前用样品测试的意义。能告诉我哪里不行吗：距离、相机、电池还是别的？很多情况是配置问题可以远程解决，或者我们有更合适的机型。方便发个问题视频吗？</div>
+<div class="hook"><b>钩子：</b>要视频既诊断问题又留住对话，别让客户一句"不行"就消失。</div></div>
+
+<div class="scn blk">"How many samples? Which model to start?" <small>（样品组合）</small></div>
+<div class="msg blk"><div class="bar"><span class="lb">EN 回复</span><button class="cp" onclick="copyMsg(this)">复制</button></div>
+<div class="txt">For a market test we recommend 2 units: your main model plus one alternative to compare. Example: 1× M20 (flagship) + 1× Z50 (rugged). Both in one shipment saves freight. Your end users — are they companies or government buyers? That decides the mix.</div>
+<div class="cn"><b>中文释义：</b>市场测试建议拿 2 台：主力款加一款对比款。比如 1 台 M20（旗舰）+1 台 Z50（皮实款），合发一票省运费。您的终端用户是企业还是政府客户？这决定组合。</div></div>
+
+<div class="scn blk">"Ship the sample to my forwarder instead" <small>（样品走货代）</small></div>
+<div class="msg blk"><div class="bar"><span class="lb">EN 回复</span><button class="cp" onclick="copyMsg(this)">复制</button></div>
+<div class="txt">No problem. Please send your forwarder's warehouse address and contact — we'll deliver with domestic shipping, cheaper and faster. Just make sure your forwarder accepts battery cargo with UN38.3 documents; we'll include all certificates in the package.</div>
+<div class="cn"><b>中文释义：</b>没问题。请发货代仓库地址和联系人——我们国内段送过去，更便宜更快。请确认您的货代接受带 UN38.3 文件的电池货物，所有证书我们会随包附上。</div></div>
+
+<h2 class="sec">D · 价格与谈判</h2>
+
+<div class="scn blk">"Your price is 10% higher than another supplier." <small>（比价施压）</small></div>
+<div class="msg blk"><div class="bar"><span class="lb">EN 回复<span class="note">不直接降价，先拆价值</span></span><button class="cp" onclick="copyMsg(this)">复制</button></div>
+<div class="txt">Thanks for being open with me. Price differences usually come from three things: battery quality, pre-shipment inspection, and after-sales support. We do 100% video inspection before every shipment and include full documentation for customs. Could you share which specs you're comparing? If it's the same spec at lower price, I'll honestly tell you where the risk is — and we can also check our tier pricing: 20+ and 50+ units both drop the unit price.</div>
+<div class="cn"><b>中文释义：</b>谢谢您坦诚。价格差通常来自三点：电池质量、发货前检验、售后支持。我们每单 100% 视频全检并附全套清关文件。方便分享您在比什么规格吗？如果同规格价更低，我会如实告诉您风险在哪——另外可以看下阶梯价：20 台和 50 台以上单价都会降。</div>
+<div class="hook"><b>钩子：</b>要对方规格做对比，顺势抛阶梯价收口。</div></div>
+
+<div class="scn blk">«Ваша цена на 10% выше другого поставщика.» <small>（俄文版比价施压）</small></div>
+<div class="msg blk"><div class="bar"><span class="lb">RU 回复<span class="note">俄语客户专用</span></span><button class="cp" onclick="copyMsg(this)">复制</button></div>
+<div class="txt">Спасибо за честность. Разница в цене обычно зависит от качества батарей, проверки перед отправкой и послепродажной поддержки. Мы проводим 100% видеопроверку каждой партии и готовим полный пакет документов. Подскажите, какие характеристики вы сравниваете? Также у нас есть оптовые цены: от 20 и от 50 штук цена за единицу снижается.</div>
+<div class="cn"><b>中文释义：</b>感谢坦诚。价差通常取决于电池质量、发货前检验和售后支持。我们对每批货做 100% 视频检验并备齐全套文件。请问您在对比哪些参数？另外我们有批发价：20 台和 50 台以上单价递减。</div></div>
+
+<div class="scn blk">"Give me a discount" <small>（裸砍价）</small></div>
+<div class="msg blk"><div class="bar"><span class="lb">EN 回复<span class="note">让步要换条件</span></span><button class="cp" onclick="copyMsg(this)">复制</button></div>
+<div class="txt">This is already our distributor price. What I can do: 1) at 20+ units the tier price applies automatically; 2) I can add free neutral packing or labeling service; 3) sample cost credited to the order. Which one helps you most? If quantity can be confirmed this week, I'll apply to hold this price for 15 days.</div>
+<div class="cn"><b>中文释义：</b>这已经是经销价了。我能做的：1）20 台以上自动触发阶梯价；2）免费中性包装或贴标服务；3）样品费抵扣订单。哪个对您最有帮助？如果本周能定数量，我申请把价格锁定 15 天。</div>
+<div class="hook"><b>钩子：</b>让步顺序：阶梯档→打包备件→免费贴标→样品抵扣，最后才动价格。</div></div>
+
+<div class="scn blk">"Can you match the competitor's price?" <small>（要求对标）</small></div>
+<div class="msg blk"><div class="bar"><span class="lb">EN 回复<span class="note">要证据，不盲降</span></span><button class="cp" onclick="copyMsg(this)">复制</button></div>
+<div class="txt">If you send me their quotation or spec sheet, I'll compare item by item — sometimes the difference is in battery capacity, spare parts, or certification documents. If it's truly the same package, I'll tell you honestly whether we can match it and at what quantity. Could you share the quote with prices hidden if needed?</div>
+<div class="cn"><b>中文释义：</b>把他们的报价或参数表发我，我逐项对比——差异往往在电池容量、配件或认证文件上。如果真是同样的配置，我会坦诚告诉您能否对标、什么数量下可以。必要时可以把价格遮住再发。</div></div>
+
+<div class="scn blk">"I need commission for my agent" <small>（中间商要佣金）</small></div>
+<div class="msg blk"><div class="bar"><span class="lb">EN 回复<span class="note">帮他把蛋糕做大</span></span><button class="cp" onclick="copyMsg(this)">复制</button></div>
+<div class="txt">Sure, we support that. Two ways: 1) we quote you net price, and you add your margin yourself — we never contact your end client; 2) we add the commission into the invoice and pay it back to your agent after shipment. Option 1 is what most of our partners choose for privacy. Which do you prefer?</div>
+<div class="cn"><b>中文释义：</b>没问题，我们支持。两种方式：1）给您净价，您自己加利润——我们绝不接触您的终端客户；2）把佣金加进发票，发货后返还给您的代理。大多数伙伴选方式 1 保护隐私。您选哪种？</div></div>
+
+<div class="scn blk">"Can you write a lower value on the invoice?" <small>（低报货值）</small></div>
+<div class="msg blk"><div class="bar"><span class="lb">EN 回复<span class="note">红线，婉拒并给理由</span></span><button class="cp" onclick="copyMsg(this)">复制</button></div>
+<div class="txt">I understand the concern, but we have to keep the invoice value consistent with the actual transaction — customs systems in both countries now cross-check payments and cargo, and undervaluation risks seizure of the whole shipment and fines. Instead, I can help with the correct HS code and full documentation so your duty is calculated accurately — often lower than expected. Which HS code is your forwarder using?</div>
+<div class="cn"><b>中文释义：</b>理解您的顾虑，但发票金额必须与实际交易一致——两国海关系统现在交叉核对付款和货物，低报有整批扣货和罚款风险。我可以帮您用正确的海关编码和完整文件，让税准确计算——往往比预想的低。您的货代在用哪个 HS 编码？</div></div>
+
+<div class="scn blk">"Can we do 50% deposit?" <small>（砍定金比例）</small></div>
+<div class="msg blk"><div class="bar"><span class="lb">EN 回复<span class="note">30/70 不让步</span></span><button class="cp" onclick="copyMsg(this)">复制</button></div>
+<div class="txt">Our standard for first orders is 30% deposit, 70% before delivery — and we never ship before full payment is received. This protects both sides: your money stays safe because we do full video inspection, and our factory gets material coverage. From the third order we can discuss better terms. Deal?</div>
+<div class="cn"><b>中文释义：</b>首单标准是 30% 定金、发货前付清 70%——且全款到账前不发货。这对双方都安全：我们做全检视频保障您的资金，工厂也有备料保障。第三单起可以谈更好的条款。可以吗？</div></div>
+
+<div class="scn blk">"Can we lock this price for a year?" <small>（年框锁价）</small></div>
+<div class="msg blk"><div class="bar"><span class="lb">EN 回复<span class="note">锁价换承诺量</span></span><button class="cp" onclick="copyMsg(this)">复制</button></div>
+<div class="txt">Yes, we can sign a framework agreement: fix the price for 12 months against a committed annual quantity, with quarterly deliveries. If actual orders exceed the commitment, tier pricing applies on top. What annual volume are you planning? I'll prepare the agreement draft.</div>
+<div class="cn"><b>中文释义：</b>可以签框架协议：承诺年度数量换 12 个月锁价，按季度分批提货。实际采购超承诺量的部分再叠加阶梯价。您计划年度采购量多少？我准备协议草案。</div>
+<div class="hook"><b>钩子：</b>年单话术见模板库 T7。</div></div>
+
+<div class="scn blk">"Does your price include VAT / tax?" <small>（税费疑问）</small></div>
+<div class="msg blk"><div class="bar"><span class="lb">EN 回复<span class="note">EXW 口径说清</span></span><button class="cp" onclick="copyMsg(this)">复制</button></div>
+<div class="txt">Our price is EXW (ex-works China): it does not include export customs clearance fees, international freight, or destination taxes/VAT. Your forwarder handles export and shipping; import VAT and duties in your country are on your side. This keeps our price transparent — no hidden costs. Anything unclear, I'm happy to explain.</div>
+<div class="cn"><b>中文释义：</b>我们的价格是 EXW 中国工厂交货：不含出口报关费、国际运费、目的国税/增值税。您的货代负责出口和运输，贵国进口增值税和关税由您承担。这样价格透明无隐藏费用。有不清楚的我随时解释。</div></div>
+
+<h2 class="sec">E · 付款</h2>
+
+<div class="scn blk">«Как мы можем оплатить из России?» <small>（俄客户问付款方式）</small></div>
+<div class="msg blk"><div class="bar"><span class="lb">RU 回复<span class="note">CIPS 人民币三方案</span></span><button class="cp" onclick="copyMsg(this)">复制</button></div>
+<div class="txt">Мы принимаем оплату в юанях (CNY) через банки, подключённые к CIPS — сейчас это самый надёжный канал, платежи проходят за 1-3 дня. Варианты: 1) прямой перевод в юанях со счёта вашей компании; 2) оплата через вашего агента по импорту; 3) аккредитив для крупных заказов. Сообщите ваш банк — я проверю прохождение платежа и пришлю реквизиты.</div>
+<div class="cn"><b>中文释义：</b>我们接受人民币付款，通过接入 CIPS 的银行——这是目前最可靠的通道，1-3 天到账。方案：1）贵司账户直接人民币转账；2）通过您的进口代理付款；3）大额订单可信用证。请告诉我您的银行——我核实通道后发收款账户。</div></div>
+
+<div class="scn blk">"Can we pay from a third-party company?" <small>（第三方付款）</small></div>
+<div class="msg blk"><div class="bar"><span class="lb">EN 回复<span class="note">可以但要留痕</span></span><button class="cp" onclick="copyMsg(this)">复制</button></div>
+<div class="txt">Yes, third-party payment is possible. We just need one document: a short letter from your company confirming that [third party name] pays on your behalf for order [number]. This keeps both sides protected in case of any bank inquiry. I'll send you the template.</div>
+<div class="cn"><b>中文释义：</b>可以第三方付款。只需要一份文件：贵公司出具的简短确认函，说明[第三方名称]代贵司支付订单[编号]款项。这样银行核查时双方都有保障。模板我发您。</div></div>
+
+<div class="scn blk">"Payment failed / bank rejected the transfer" <small>（付款被拒）</small></div>
+<div class="msg blk"><div class="bar"><span class="lb">EN 回复<span class="note">稳住，给备选通道</span></span><button class="cp" onclick="copyMsg(this)">复制</button></div>
+<div class="txt">Don't worry, this happens and we'll solve it. Please ask your bank the exact rejection reason code. Meanwhile two alternatives: 1) try another bank with CIPS connection — I can share a list of banks that successfully paid us; 2) split the payment through your import agent. Your price and production slot stay reserved for 7 days.</div>
+<div class="cn"><b>中文释义：</b>别担心，这种情况常见，我们能解决。请让银行提供具体拒付原因代码。同时两个备选：1）换一家接入 CIPS 的银行——我可以发成功付过款的银行清单；2）通过您的进口代理拆分付款。您的价格和产线位置保留 7 天。</div></div>
+
+<div class="scn blk">"Can we pay in crypto / USDT?" <small>（加密货币）</small></div>
+<div class="msg blk"><div class="bar"><span class="lb">EN 回复<span class="note">红线，拒绝并转正规通道</span></span><button class="cp" onclick="copyMsg(this)">复制</button></div>
+<div class="txt">Sorry, we only accept bank transfers — it protects both sides with a clear payment record and keeps the transaction fully compliant for export documents. RMB transfer via CIPS works smoothly now and takes 1-3 days. Shall I send our bank details for a test transfer?</div>
+<div class="cn"><b>中文释义：</b>抱歉，我们只接受银行转账——清晰的付款记录对双方都是保护，出口单证也要求交易完全合规。现在 CIPS 人民币转账很顺畅，1-3 天到账。需要我发收款账户试一笔吗？</div></div>
+
+<div class="scn blk">"The RMB rate is moving, can we fix the rate?" <small>（汇率波动）</small></div>
+<div class="msg blk"><div class="bar"><span class="lb">EN 回复<span class="note">写进报价条款</span></span><button class="cp" onclick="copyMsg(this)">复制</button></div>
+<div class="txt">Our quotation is in CNY, so if you pay in CNY there's no exchange risk on your side at all. If you convert from USD/RUB, our quote holds the CNY amount for 15 days — after that we recheck. For big orders we can agree on a rate-fixing clause in the contract. Which currency will you pay in?</div>
+<div class="cn"><b>中文释义：</b>我们报价是人民币，您直接用人民币付就完全没有汇率风险。如果从美元/卢布换汇，报价内人民币金额锁定 15 天，之后重新确认。大额订单可在合同里约定锁汇条款。您打算用什么币种付？</div></div>
+
+<div class="scn blk">"Can you give us credit terms? Pay after delivery?" <small>（要账期）</small></div>
+<div class="msg blk"><div class="bar"><span class="lb">EN 回复<span class="note">首单不开口子</span></span><button class="cp" onclick="copyMsg(this)">复制</button></div>
+<div class="txt">For the first 1-2 orders we work on 30% deposit + 70% before delivery — that's how we build the track record together. After 2-3 successful orders, we can discuss credit terms or quarterly framework with flexible payment. Many of our biggest partners started exactly this way. Let's make the first order smooth first?</div>
+<div class="cn"><b>中文释义：</b>前 1-2 单按 30% 定金+发货前付 70%——这是我们共同建立信用记录的过程。2-3 单顺利合作后，可以谈账期或季度框架+灵活付款。我们最大的伙伴都是这么开始的。先把第一单做顺？</div></div>
+
+<h2 class="sec">F · 物流与清关</h2>
+
+<div class="scn blk">"Why don't you deliver to our door?" <small>（质疑不做门到门）</small></div>
+<div class="msg blk"><div class="bar"><span class="lb">EN 回复<span class="note">双轨模式价值话术</span></span><button class="cp" onclick="copyMsg(this)">复制</button></div>
+<div class="txt">Two reasons: 1) Bulk shipping with your own forwarder is 30-50% cheaper than our door-to-door rate, and you control the schedule; 2) import clearance needs your local certificates (LOC/EAC) anyway — only you can complete it. For samples we DO deliver door-to-door, so you test before committing. We hand over bulk cargo to your forwarder in China within 48h with full inspection video. Which forwarder do you use?</div>
+<div class="cn"><b>中文释义：</b>两个原因：1）大货走您自己的货代比我们的门到门价便宜 30-50%，而且您掌控船期；2）进口清关本来就需要您当地的认证（LOC/EAC）——只有您能完成。样品我们是门到门直发的，先测试再投入。大货 48 小时内带全检视频交给您在中国的货代。您用的是哪家货代？</div></div>
+
+<div class="scn blk">"Cargo is held at our customs" <small>（大货被扣）</small></div>
+<div class="msg blk"><div class="bar"><span class="lb">EN 回复<span class="note">第一时间给弹药</span></span><button class="cp" onclick="copyMsg(this)">复制</button></div>
+<div class="txt">Let's solve it fast. Send me: 1) the customs notice or what they're asking for; 2) your broker's contact. We'll provide within 24h: commercial invoice, packing list, full spec sheets, battery certificates (UN38.3/MSDS), and product photos. 90% of cases are just missing documents. Keep me updated every day and we'll push together.</div>
+<div class="cn"><b>中文释义：</b>快速解决。发我：1）海关通知或他们的要求；2）您清关代理的联系方式。我们 24 小时内提供：商业发票、装箱单、完整参数表、电池证书（UN38.3/MSDS）、产品照片。90% 的情况只是缺文件。每天同步进展，我们一起推进。</div></div>
+
+<div class="scn blk">"What are the packing dimensions and weight?" <small>（算运费要数据）</small></div>
+<div class="msg blk"><div class="bar"><span class="lb">EN 回复<span class="note">秒回数据最加分</span></span><button class="cp" onclick="copyMsg(this)">复制</button></div>
+<div class="txt">For [model]: carton size [L×W×H] cm, gross weight [X] kg per set, [N] sets per carton. Total for [quantity] units: [CBM] m³. Battery boxes are packed separately with UN38.3 labels. Send me your forwarder contact — I can ask them to quote you directly, saves your time.</div>
+<div class="cn"><b>中文释义：</b>[机型]：纸箱尺寸[长×宽×高]cm，单套毛重[X]kg，每箱[N]套。[数量]台总体积[CBM]立方米。电池箱单独包装贴 UN38.3 标签。把货代联系方式给我——我可以直接让他给您报价，省您时间。</div> <div class="hook"><b>钩子：</b>方括号数据发货前务必查手册核实，秒回准确数据是专业度的体现。</div></div>
+
+<div class="scn blk">"We need the HS code for customs declaration" <small>（要海关编码）</small></div>
+<div class="msg blk"><div class="bar"><span class="lb">EN 回复</span><button class="cp" onclick="copyMsg(this)">复制</button></div>
+<div class="txt">Drones usually declare under HS 8806 series (unmanned aircraft) — the exact sub-code depends on max take-off weight. For our models: under 250g / 250g-7kg / over 7kg fall into different sub-headings with different duty rates. Tell me which model and I'll give the exact code with declaration elements (weight, camera specs, battery type) your broker needs.</div>
+<div class="cn"><b>中文释义：</b>无人机通常申报在 HS 8806 系列（无人驾驶航空器）——具体子目按最大起飞重量划分。我们的机型：250g 以下/250g-7kg/7kg 以上对应不同子目和税率。告诉我哪款，我给您准确的编码加报关要素（重量、相机参数、电池类型）。</div></div>
+
+<div class="scn blk">"Our broker can do 'gray clearance', cheaper" <small>（灰色清关试探）</small></div>
+<div class="msg blk"><div class="bar"><span class="lb">EN 回复<span class="note">红线，切割责任</span></span><button class="cp" onclick="copyMsg(this)">复制</button></div>
+<div class="txt">We must be honest with you: gray clearance means cargo without proper documents — if customs checks, everything is confiscated with no compensation, and recent AI X-ray scanning makes detection very likely. We provide 100% legal documentation for white clearance: invoice, packing list, certificates. The small duty saving is not worth losing the whole shipment. We only support legal channels — please understand.</div>
+<div class="cn"><b>中文释义：</b>必须跟您说实话：灰清意味着货物没有正规文件——海关一查全部没收且无赔偿，现在 AI X 光扫描被查概率很高。我们提供白色清关的 100% 合法文件：发票、装箱单、证书。省那点税不值得冒整批货的风险。我们只支持合法渠道——请理解。</div></div>
+
+<div class="scn blk">"Can you ship batteries separately?" <small>（电池分运）</small></div>
+<div class="msg blk"><div class="bar"><span class="lb">EN 回复</span><button class="cp" onclick="copyMsg(this)">复制</button></div>
+<div class="txt">Yes, if your forwarder requires it we can pack batteries separately in DG-certified boxes with UN38.3 + MSDS, and drones in normal cargo. It costs a bit more for the battery box but some shipping lines only accept it this way. Confirm with your forwarder which mode they accept and we'll pack accordingly.</div>
+<div class="cn"><b>中文释义：</b>可以，如果您的货代要求，我们把电池单独装在危险品认证箱里随附 UN38.3+MSDS，机身走普货。电池箱成本略高，但有些航线只接受这种方式。跟货代确认接受哪种，我们照此包装。</div></div>
+
+<div class="scn blk">"Please use neutral packing, no Chinese labels" <small>（中性包装）</small></div>
+<div class="msg blk"><div class="bar"><span class="lb">EN 回复<span class="note">免费筹码之一</span></span><button class="cp" onclick="copyMsg(this)">复制</button></div>
+<div class="txt">No problem — neutral English packing is available at no extra cost for bulk orders. We remove Chinese labels and use English manuals. If you want your own brand box instead, that's available from 50 units. Which do you prefer — neutral or your brand?</div>
+<div class="cn"><b>中文释义：</b>没问题——大货免费中性英文包装：去掉中文标签、配英文说明书。如果要您自己品牌的彩盒，50 台起可做。您要中性还是贴牌？</div></div>
+
+<div class="scn blk">"Cargo arrived damaged — who pays?" <small>（到港破损三方扯皮）</small></div>
+<div class="msg blk"><div class="bar"><span class="lb">EN 回复<span class="note">凭证据链说话</span></span><button class="cp" onclick="copyMsg(this)">复制</button></div>
+<div class="txt">Let's handle this properly. Please send: 1) photos of the outer carton before opening; 2) photos/video of the damage; 3) the forwarder's cargo receipt. We film every shipment before handover — if our record shows it left in good condition, the claim goes to the forwarder/insurance and we'll help you with all evidence. If it's a packing defect on our side, we take responsibility and send replacements. Send the photos and we'll answer within 24h.</div>
+<div class="cn"><b>中文释义：</b>我们妥善处理。请提供：1）开箱前外箱照片；2）破损照片/视频；3）货代签收单。我们每次交货前都录像——如果记录显示出厂完好，索赔走货代/保险，我们提供全部证据协助。如果是包装缺陷，我们负责补发。发照片来，24 小时内答复。</div></div>
+
+<h2 class="sec">G · 合规</h2>
+
+<div class="scn blk">"Can you provide CE / EAC certificate?" <small>（要认证文件）</small></div>
+<div class="msg blk"><div class="bar"><span class="lb">EN 回复<span class="note">先查实际有什么</span></span><button class="cp" onclick="copyMsg(this)">复制</button></div>
+<div class="txt">We provide all certificates the factory holds for this model — CE, FCC, battery UN38.3 and others; let me send you the list for your specific model today. Note: EAC certification for the Russian market is issued to the importer — we fully support it with technical files and test samples, and can recommend accredited labs. Which certificates does your customs need exactly?</div>
+<div class="cn"><b>中文释义：</b>工厂对这款机型持有的证书我们全提供——CE、FCC、电池 UN38.3 等，今天发您清单。提醒：俄罗斯市场的 EAC 认证是发给进口方的——我们用技术文件和测试样品全力支持，还可以推荐有资质的实验室。贵国海关具体需要哪些证书？</div></div>
+
+<div class="scn blk">"We need drones for military / border security use" <small>（军用试探）</small></div>
+<div class="msg blk"><div class="bar"><span class="lb">EN 回复<span class="note">红线，必须拒绝</span></span><button class="cp" onclick="copyMsg(this)">复制</button></div>
+<div class="txt">I appreciate the inquiry, but we must be clear: we only supply civilian-use products, and our export compliance requires a signed Civil End-Use Statement for all orders. We cannot quote for military or dual-use applications. For civilian inspection, agriculture or security patrol within legal frameworks, we have excellent solutions — happy to discuss those.</div>
+<div class="cn"><b>中文释义：</b>感谢询价，但必须明确：我们只供应民用产品，出口合规要求所有订单签署《民用最终用途声明》。军用或两用用途我们无法报价。民用巡检、农业或合法框架内的安防巡逻，我们有非常好的方案——这些很乐意谈。</div></div>
+
+<div class="scn blk">"Can you declare them as toys / parts to skip rules?" <small>（伪报品名）</small></div>
+<div class="msg blk"><div class="bar"><span class="lb">EN 回复<span class="note">红线，拒绝</span></span><button class="cp" onclick="copyMsg(this)">复制</button></div>
+<div class="txt">We can't do that — declaring drones as toys or parts is customs fraud, and modern scanning detects it easily. The risk falls on the whole shipment, plus it would invalidate your warranty and our ability to support you. Correct declaration with full documents is actually faster and cheaper than fines. Let's do it properly — I'll prepare everything your broker needs.</div>
+<div class="cn"><b>中文释义：</b>不能这么做——把无人机报成玩具或零件是海关欺诈，现代扫描很容易识破。风险是整批货被罚，还会让质保和我们的售后支持失效。如实申报+完整文件其实比罚款更快更便宜。咱们正规走——报关需要的材料我全备好。</div></div>
+
+<div class="scn blk">"Is this product on any sanctions / export control list?" <small>（客户反问制裁清单）</small></div>
+<div class="msg blk"><div class="bar"><span class="lb">EN 回复<span class="note">专业回应，不回避</span></span><button class="cp" onclick="copyMsg(this)">复制</button></div>
+<div class="txt">Good question — we check every model before quoting. The models we offer you are civilian products below dual-use thresholds: short endurance, limited payload, no military features. We also sign a Civil End-Use Statement with every buyer to protect both sides. I'll send you the compliance summary for your chosen model with the quotation.</div>
+<div class="cn"><b>中文释义：</b>问得好——我们每款报价前都做核查。提供给您的机型都是低于两用物项门槛的民用产品：短续航、有限载重、无军用功能。我们还和每位买家签《民用最终用途声明》保护双方。报价时附上您所选机型的合规说明。</div></div>
+
+<div class="scn blk">"Why do I have to sign an End-Use Statement?" <small>（用途声明嫌麻烦）</small></div>
+<div class="msg blk"><div class="bar"><span class="lb">EN 回复</span><button class="cp" onclick="copyMsg(this)">复制</button></div>
+<div class="txt">It's a one-page document confirming civilian use — it protects you as much as us: with it, your import is clearly legal and no authority can question the purpose of your cargo later. All our partners sign it, it takes 2 minutes. I'll send the bilingual version — just sign and stamp.</div>
+<div class="cn"><b>中文释义：</b>这是一份确认民用的单页文件——对您同样是保护：有了它，您的进口明确合法，之后任何部门都不会质疑货物用途。我们所有伙伴都签，2 分钟搞定。我发双语版——签字盖章即可。</div></div>
+
+<h2 class="sec">H · 售后</h2>
+
+<div class="scn blk">"The drone arrived not working (DOA)" <small>（开箱即坏）</small></div>
+<div class="msg blk"><div class="bar"><span class="lb">EN 回复<span class="note">48 小时响应承诺</span></span><button class="cp" onclick="copyMsg(this)">复制</button></div>
+<div class="txt">We're sorry — let's fix it immediately. Please record a video showing: 1) the serial number; 2) what happens when you power on. Send it today. If it's confirmed DOA within 7 days of receipt, we ship free replacement parts or a new unit — your choice, shipping on us. You'll have our diagnosis within 48 hours of the video.</div>
+<div class="cn"><b>中文释义：</b>抱歉——立即处理。请录视频：1）序列号；2）开机表现。今天发过来。确认收货 7 天内开箱即损，我们免费发替换件或整机——您选，运费我们承担。收到视频 48 小时内给诊断结果。</div></div>
+
+<div class="scn blk">"What's your warranty period?" <small>（质保政策）</small></div>
+<div class="msg blk"><div class="bar"><span class="lb">EN 回复<span class="note">说清范围不含糊</span></span><button class="cp" onclick="copyMsg(this)">复制</button></div>
+<div class="txt">12-month warranty on the aircraft: frame, motors, flight controller, gimbal. Not covered: crash damage, water ingress beyond IP rating, unauthorized modification, and normal wear parts (props, battery capacity loss). We ship replacement parts free within warranty and provide remote diagnosis by video call. For distributors we also provide a spare-parts kit at cost price. Need the full warranty terms document?</div>
+<div class="cn"><b>中文释义：</b>整机 12 个月质保：机架、电机、飞控、云台。不保范围：炸机、超出 IP 等级进水、私自改装、易损件（桨叶、电池容量衰减）。质保期内免费发替换件，视频远程诊断。分销商另可按成本价配备备件包。需要完整质保条款文件吗？</div></div>
+
+<div class="scn blk">"The controller won't bind / no video link" <small>（技术支持）</small></div>
+<div class="msg blk"><div class="bar"><span class="lb">EN 回复<span class="note">远程诊断三连问</span></span><button class="cp" onclick="copyMsg(this)">复制</button></div>
+<div class="txt">Let's solve it step by step. Please check and tell me: 1) Do both drone and controller show power-on normally (LED color)? 2) What firmware version is shown in the app? 3) Did it ever bind before, or is it the first time? Meanwhile I'll send you the binding tutorial video for your model. If not solved in 3 steps, we'll do a video call — our engineer speaks English.</div>
+<div class="cn"><b>中文释义：</b>一步步来。请检查并告诉我：1）机身和遥控器开机指示灯正常吗（什么颜色）？2）App 里显示什么固件版本？3）之前绑定过还是第一次？同时我发您这款的绑定教程视频。3 步内没解决就视频通话——我们工程师会英语。</div></div>
+
+<div class="scn blk">"Motor burned after 2 months — is it warranty?" <small>（电机烧毁争议）</small></div>
+<div class="msg blk"><div class="bar"><span class="lb">EN 回复<span class="note">先诊断再定性</span></span><button class="cp" onclick="copyMsg(this)">复制</button></div>
+<div class="txt">It's within 12 months, so let's diagnose first — send a video of the motor sound/behavior before failure, and the flight log if possible. Common causes: crash impact, prop imbalance, or sand ingress — those are external damage; pure motor defect is covered. Once our engineer confirms, if covered we ship a new motor free within 3 days. Either way you won't be left without support.</div>
+<div class="cn"><b>中文释义：</b>在 12 个月内，先诊断——发故障前电机声音/表现的视频，有飞行日志更好。常见原因：炸机撞击、桨叶失衡、进沙——这些属外力损坏；纯电机缺陷在保。工程师确认后，属质保范围 3 天内免费发新电机。无论如何不会让您没有支持。</div></div>
+
+<div class="scn blk">"Firmware update bricked the drone" <small>（升级变砖）</small></div>
+<div class="msg blk"><div class="bar"><span class="lb">EN 回复</span><button class="cp" onclick="copyMsg(this)">复制</button></div>
+<div class="txt">This is recoverable in most cases. Please don't try further updates. Connect the drone to the PC tool I'll send you, and follow the recovery mode steps in the guide. If it doesn't revive in one session, ship it to us or we send a replacement board — firmware-brick recovery is covered. Which OS is your computer, Windows or Mac?</div>
+<div class="cn"><b>中文释义：</b>大多数情况能救回来。请不要再继续升级。用我发您的电脑工具连接机身，按指南进恢复模式操作。一次不成功就寄回或我们发替换板——固件刷砖修复在保障范围内。您的电脑是 Windows 还是 Mac？</div></div>
+
+<div class="scn blk">"Can you provide training for our pilots?" <small>（培训需求）</small></div>
+<div class="msg blk"><div class="bar"><span class="lb">EN 回复<span class="note">增值服务转卖点</span></span><button class="cp" onclick="copyMsg(this)">复制</button></div>
+<div class="txt">Yes, three levels: 1) Free — full video course in English with PDF manual for every buyer; 2) Online live training via video call for your team (1 session free with orders of 10+ units); 3) For large fleets we can discuss on-site training. Note: in your country pilots also need local license/training per aviation rules — we can advise on that too. How many pilots do you have?</div>
+<div class="cn"><b>中文释义：</b>有，三档：1）免费——每位买家送英文视频课程+PDF 手册；2）线上直播培训（10 台以上订单送 1 场）；3）大机队可谈现场培训。提醒：贵国飞行员还需要按当地航空法规考取执照/培训——这个我们也能给建议。您有多少飞手？</div></div>
+
+<div class="scn blk">"Our customer wants to return it — can we send it back?" <small>（分销商要退货）</small></div>
+<div class="msg blk"><div class="bar"><span class="lb">EN 回复<span class="note">退货不是唯一解</span></span><button class="cp" onclick="copyMsg(this)">复制</button></div>
+<div class="txt">Before return shipping (which is expensive with batteries), let's find the real reason — send us the customer's complaint and a video. If it's a defect: free parts or unit replacement locally, no return needed. If it's 'changed mind': we can offer you a discount on the next order to compensate. Returns to China are the last resort — usually solving locally is faster and cheaper for both of us.</div>
+<div class="cn"><b>中文释义：</b>在退运（电池货运费很贵）之前，先找真实原因——把客户投诉和视频发我们。属缺陷：当地免费补件或换机，无需退回。属"不想要了"：我们下订单给您折扣补偿。退回中国是最后手段——就地解决对双方通常更快更省。</div></div>
+
+<h2 class="sec">I · 关系与长期</h2>
+
+<div class="scn blk">"Can we be your exclusive distributor?" <small>（要独家）</small></div>
+<div class="msg blk"><div class="bar"><span class="lb">EN 回复<span class="note">独家换承诺量</span></span><button class="cp" onclick="copyMsg(this)">复制</button></div>
+<div class="txt">We're open to exclusive partnerships — it's based on annual commitment: territory exclusivity in exchange for a minimum yearly volume, plus marketing support and priority on new models. Let's start with 2-3 orders to build the numbers, then sign the exclusivity agreement with clear targets for both sides. What annual volume can you commit for your region?</div>
+<div class="cn"><b>中文释义：</b>我们对独家合作持开放态度——以年度承诺为基础：区域独家换最低年采购量，另有市场支持和新品优先权。先用 2-3 单把量做起来，再签带双向目标的独家协议。您所在区域能承诺的年采购量是多少？</div></div>
+
+<div class="scn blk">"Can we visit your office / factory?" <small>（来访考察）</small></div>
+<div class="msg blk"><div class="bar"><span class="lb">EN 回复<span class="note">立刻接住，转化信任</span></span><button class="cp" onclick="copyMsg(this)">复制</button></div>
+<div class="txt">You're very welcome! Tell me your dates and I'll arrange: office meeting, factory tour, and live product demo. If the visit is far away, we can do a live video factory tour this week — you direct where to look. Which dates work for you? I'll prepare the agenda and invitation letter for your visa if needed.</div>
+<div class="cn"><b>中文释义：</b>非常欢迎！告诉我日期，我来安排：办公室会谈、工厂参观、产品实飞演示。如果来访不便，本周可以先做视频直播验厂——您指哪看哪。您什么时间方便？我准备日程，需要的话出签证邀请函。</div></div>
+
+<div class="scn blk">"Send us photos and videos for our marketing" <small>（要宣传素材）</small></div>
+<div class="msg blk"><div class="bar"><span class="lb">EN 回复<span class="note">持续给料养客户</span></span><button class="cp" onclick="copyMsg(this)">复制</button></div>
+<div class="txt">Absolutely — I'll send you our media kit: product photos on white background, flight demo videos, and spec graphics without watermark, free for partners. We update it monthly, and I can send new material whenever we release something. Which platform do you market on — Instagram, Telegram, or trade shows? I'll adapt the formats.</div>
+<div class="cn"><b>中文释义：</b>没问题——我发您素材包：白底产品图、实飞演示视频、无水印参数图，伙伴免费用。每月更新，有新品随时发。您在哪个平台推广——Instagram、Telegram 还是展会？我按平台适配格式。</div></div>
+
+<div class="scn blk">"Can you dropship directly to our customers?" <small>（一件代发）</small></div>
+<div class="msg blk"><div class="bar"><span class="lb">EN 回复<span class="note">保护客户归属</span></span><button class="cp" onclick="copyMsg(this)">复制</button></div>
+<div class="txt">Yes, blind shipping available: we ship to your customer with neutral packing and your invoice, no trace of us. Minimum 5 units per batch, prepayment, and your customer handles their own import clearance. We never contact or record your end customers for sales purposes — your market is yours. Ready to test with a small batch?</div>
+<div class="cn"><b>中文释义：</b>可以，盲发服务：按您的发票、中性包装直发您的客户，不留我们的痕迹。每批 5 台起、预付，您的客户自理进口清关。我们绝不联系或记录您的终端客户做销售——您的市场归您。先来一小批试试？</div></div>
+
+<div class="scn blk">客户收报价后消失两周 <small>（激活沉默客户）</small></div>
+<div class="msg blk"><div class="bar"><span class="lb">EN 回复<span class="note">不催单，给新信息</span></span><button class="cp" onclick="copyMsg(this)">复制</button></div>
+<div class="txt">Hi! Quick update since my last quote: we just finished an inspection of a similar order — attaching the video. Also, the factory has [N] units of this model in stock now, so delivery would be faster than quoted. No pressure — if the project timing changed, tell me and I'll adjust the proposal. Anything I can clarify?</div>
+<div class="cn"><b>中文释义：</b>您好！上次报价后同步个新情况：我们刚完成一批同类订单全检——附上视频。另外工厂现在有该机型[N]台现货，交期比报价时更快。不急——如果项目时间有变，告诉我，我调整方案。有什么我能澄清的吗？</div> <div class="hook"><b>钩子：</b>激活三原则：不催单、给新信息、留台阶。完整三连见模板 T6。</div></div>
+
+<div class="scn blk">"I'll order after Ramadan / after New Year holidays" <small>（假期后再说）</small></div>
+<div class="msg blk"><div class="bar"><span class="lb">EN 回复<span class="note">把"以后"变成"现在的小动作"</span></span><button class="cp" onclick="copyMsg(this)">复制</button></div>
+<div class="txt">Understood — wishing you a blessed time! One suggestion: production slots get tight right after the holidays, and shipping rates usually rise. If you confirm quantity now and pay just the 30% deposit, I'll lock today's price and production slot for you — delivery starts whenever you're back. Shall I prepare the PI so everything is ready?</div>
+<div class="cn"><b>中文释义：</b>理解——祝您节日吉庆！一个建议：假期后产线紧张、运费通常上涨。如果现在确认数量并付 30% 定金，我锁定今天的价格和产线位置——您回来后再发货。我把 PI 先备好，一切就绪？</div></div>
+</section>
+
+
+<!-- ============ Tab3 模板库 ============ -->
+<section class="page" id="p3">
+<div class="box tip blk"><b class="t">用法</b>方括号 [ ] 处替换成实际信息即可发送。每条下方灰底是中文释义，先看懂再发。</div>
+
+<h2 class="sec">T1 · 首次响应（30 秒内发）</h2>
+<div class="msg blk"><div class="bar"><span class="lb">EN 版</span><button class="cp" onclick="copyMsg(this)">复制</button></div>
+<div class="txt">Hello [name]! Thanks for your inquiry — you're talking to [your name] from [company], drone sourcing specialists for the [Russia/UAE] market. I'll prepare everything you need. To give you the right models and exact prices, may I ask 3 quick questions? 1) Purpose of use 2) Quantity for the first batch 3) Delivery timing. Replying now is fine, or we can talk on a call — whatever suits you.</div>
+<div class="cn"><b>中文释义：</b>您好[姓名]！感谢询价——我是[公司]的[你的名字]，专做[俄罗斯/阿联酋]市场无人机供应。为了给您对的机型和准确价格，问 3 个快问：1）用途 2）首批数量 3）交期。文字或电话都行，看您方便。</div></div>
+<div class="msg blk"><div class="bar"><span class="lb">RU 版（俄罗斯）</span><button class="cp" onclick="copyMsg(this)">复制</button></div>
+<div class="txt">Здравствуйте, [имя]! Спасибо за запрос — это [имя] из [компания], поставки дронов для российского рынка. Чтобы подобрать модели и дать точные цены, можно 3 коротких вопроса? 1) Цель использования 2) Количество первой партии 3) Сроки поставки. Отвечайте как удобно.</div>
+<div class="cn"><b>中文释义：</b>您好[姓名]！感谢询价——我是[公司]的[名字]，专供俄罗斯市场无人机。为选准机型和价格，3 个快问：用途/首批数量/交期。怎么方便怎么回。</div></div>
+
+<h2 class="sec">T2 · 需求摸底九问</h2>
+<div class="msg blk"><div class="bar"><span class="lb">EN 版<span class="note">分 2~3 条发，别一次砸九条</span></span><button class="cp" onclick="copyMsg(this)">复制</button></div>
+<div class="txt">To build the best proposal, I need to understand your project: 1) End use: inspection / agriculture / security / resale? 2) Operating distance and environment (city, desert, cold region)? 3) Quantity now and per year? 4) Budget per unit? 5) Deadline? 6) Do you have a forwarder in China? 7) Import experience with drones before? 8) Need local certificates (EAC/LOC) support? 9) Who makes the final decision — you or your management? Take your time, answer what you can.</div>
+<div class="cn"><b>中文释义：</b>为做出最好方案，需了解：1）终端用途 2）作业距离与环境 3）当前及年度数量 4）单台预算 5）截止期 6）中国有无货代 7）有无无人机进口经验 8）是否需要当地认证支持 9）最终决策人是谁。不着急，能答多少答多少。</div></div>
+
+<h2 class="sec">T3 · 报价骨架（四必确认）</h2>
+<div class="msg blk"><div class="bar"><span class="lb">EN 版<span class="note">随报价单一起发</span></span><button class="cp" onclick="copyMsg(this)">复制</button></div>
+<div class="txt">Dear [name], please find attached our quotation for [model]. Key terms: • Price: EXW China, CNY, valid 15 days • Sample: factory ships direct, 3-5 days, difference credited to bulk order • Bulk: 30% deposit, 70% before delivery to your forwarder in China, 48h handover with inspection video • Documents: invoice, packing list, specs, UN38.3/MSDS included. Four things to confirm: 1) quantity tier 2) target delivery date 3) your forwarder contact 4) any certificate needs. I'll hold the production slot while we confirm.</div>
+<div class="cn"><b>中文释义：</b>附上[机型]报价。要点：EXW 人民币价有效期 15 天；样品工厂直发 3-5 天、差价抵大货；大货 30/70、48 小时带全检视频交货代仓；单证全含。请确认四件事：数量档/目标交期/货代联系方式/认证需求。确认期间我们保留产线。</div></div>
+
+<h2 class="sec">T4 · 催尾款（发货前）</h2>
+<div class="msg blk"><div class="bar"><span class="lb">EN 版<span class="note">用验货视频推进，不硬催</span></span><button class="cp" onclick="copyMsg(this)">复制</button></div>
+<div class="txt">Good news — your order [number] has passed full inspection! Attaching the inspection video and packing photos: [N] cartons, all sealed and labeled. Please arrange the balance payment of [amount]; once received, we deliver to your forwarder [name] within 48 hours with the handover document. Any questions about the video, I'm here.</div>
+<div class="cn"><b>中文释义：</b>好消息——订单[号]全检通过！附验货视频和装箱照片：[N] 箱已封箱贴标。请安排尾款[金额]，到账后 48 小时内凭交接单送到您货代[名称]仓。视频有疑问随时找我。</div></div>
+
+<h2 class="sec">T5 · 样品转大货（D+14）</h2>
+<div class="msg blk"><div class="bar"><span class="lb">EN 版<span class="note">样品签收后第 14 天发</span></span><button class="cp" onclick="copyMsg(this)">复制</button></div>
+<div class="txt">Hi [name], your sample has been with you for about two weeks now — how is the testing going? If results are positive, this is the perfect moment: I'll prepare the bulk quotation with the sample difference credited, and current production slot can secure [month] delivery. If you found anything to improve, tell me — we fix configuration issues free. When can we schedule the bulk order?</div>
+<div class="cn"><b>中文释义：</b>样品到手约两周，测试如何？结果好的话正是时机：我备好大货报价（样品差价已抵扣），当前产线可保[月份]交期。发现要改进的告诉我——配置问题免费解决。大货订单什么时候能排上？</div></div>
+
+<h2 class="sec">T6 · 沉默客户跟进三连</h2>
+<div class="msg blk"><div class="bar"><span class="lb">第 1 条 · +24h<span class="note">确认收到</span></span><button class="cp" onclick="copyMsg(this)">复制</button></div>
+<div class="txt">Hi [name], just checking you received my quotation safely. Any questions on specs or terms, happy to clarify. Also happy to jump on a 10-minute call if easier.</div>
+<div class="cn"><b>中文释义：</b>确认您收到报价了吗？参数或条款有问题我随时澄清，也可以 10 分钟电话说清。</div></div>
+<div class="msg blk"><div class="bar"><span class="lb">第 2 条 · +5天<span class="note">给新信息不催单</span></span><button class="cp" onclick="copyMsg(this)">复制</button></div>
+<div class="txt">Quick update: another client in [region] just ordered [model] — attaching their inspection video for reference. Also, factory stock for this model is currently [N] units. If timing is the question, we can split delivery: part now, part later.</div>
+<div class="cn"><b>中文释义：</b>同步个新情况：[地区]另一客户刚订了[机型]——附上他们的验货视频参考。另外该机型现货[N]台。如果是时间问题，可以分批交货。</div></div>
+<div class="msg blk"><div class="bar"><span class="lb">第 3 条 · +10天<span class="note">换角度收尾</span></span><button class="cp" onclick="copyMsg(this)">复制</button></div>
+<div class="txt">I don't want to bother you — one last thing: if the project is paused, no problem, I'll keep the quote on file. If it's about budget, we can look at a lighter configuration. If another supplier won, congratulations and we're here for parts and support anytime. Just a one-word reply is enough for me to know how to help.</div>
+<div class="cn"><b>中文释义：</b>不想打扰——最后说一句：项目暂停没问题，报价我存档；如果是预算，可以看轻配置；如果选了别家，恭喜，配件和支持随时找我们。回一个词就行，我知道怎么帮您。</div></div>
+
+<h2 class="sec">T7 · 返单与年单</h2>
+<div class="msg blk"><div class="bar"><span class="lb">EN 版<span class="note">成交 D+45 发</span></span><button class="cp" onclick="copyMsg(this)">复制</button></div>
+<div class="txt">Hi [name], one month since delivery — how is the fleet performing? Two things for you: 1) Based on your order volume, a spare parts package (props, batteries, motors) at cost price would protect your after-sales; 2) If you plan a yearly purchase, I can offer a framework agreement: price locked 12 months + priority production slots + quarterly delivery. Which is more interesting — parts package or yearly framework?</div>
+<div class="cn"><b>中文释义：</b>交货一个月了，机队表现如何？两件事：1）按您的量配成本价备件包（桨/电池/电机）保障售后；2）如计划年度采购，可签框架协议：12 个月锁价+产线优先+季度分批。哪个更有兴趣——备件包还是年框？</div></div>
+</section>
+
+<!-- ============ Tab4 工具卡 ============ -->
+<section class="page" id="p4">
+
+<div class="card blk"><span class="tag">价格</span><h3>价格速查逻辑</h3>
+<p>报价 = 手册底价 × 加价系数，再套阶梯档：<b>1~19 台</b>标准价｜<b>20~49 台</b>约 95 折｜<b>50+ 台</b>约 9 折（具体以公司核价为准）。样品价 = 大货价 + 直发运费分摊，差价全抵大货。红线：<b>首单永不做账期，30/70 是底线</b>。</p></div>
+
+<div class="card blk"><span class="tag">交期</span><h3>交期速查</h3>
+<p>样品：全款后 <b>3~5 天</b>工厂直发。现货机型大货：定金后 <b>7~10 天</b>。排产机型：<b>25~35 天</b>。大货交货：尾款到账后 <b>48 小时</b>内送货代仓。话术：永远报区间不报单日，给自己留缓冲。</p></div>
+
+<div class="card blk"><span class="tag">节日</span><h3>两国节日日历</h3>
+<p><b>俄罗斯</b>：1/1~1/8 新年长假（12 月中催单）、5/1~5/9 假期、9 月开学季采购。 <b>阿联酋</b>：斋月（约 2~3 月，斋月前 3~4 周锁单）、开斋节、宰牲节、12/2 国庆、7~8 月酷暑期客户出国度假少决策。周五下午、周日上午不打扰阿方。</p></div>
+
+<div class="card blk"><span class="tag">信号</span><h3>成交信号速判</h3>
+<p><span class="sig">问付款方式</span><span class="sig">要PI</span><span class="sig">问库存交期</span><span class="sig">给货代信息</span><span class="sig">砍价细节</span><span class="sig">要验货视频</span><span class="sig">问包装尺寸</span><span class="sig">提内部审批</span><span class="sig">问能否锁价</span> 看到任意 2 个 → 当天推进到 PI。</p></div>
+
+<div class="card blk"><span class="tag">红线</span><h3>报价前红线</h3>
+<ul><li>机型过两用物项评估（长航时/大载重/红外高分辨率）</li><li>用途不明 → 先要《民用最终用途声明》</li><li>俄客户收款行过制裁核验</li><li>报价注明 EXW、不含税运</li><li>有效期 15 天 + 币种写明</li></ul></div>
+
+<div class="card blk"><span class="tag">红线</span><h3>发货前红线</h3>
+<ul><li>全款到账（尾款未清绝不交货）</li><li>全检视频客户已确认</li><li>UN38.3/MSDS 随电池</li><li>唛头/中性包装/诚实标签要求书面确认</li><li>《交接单》双签留档</li><li>单证齐：发票/箱单/参数表/电池报告</li></ul></div>
+
+<div class="card blk"><span class="tag">弹药</span><h3>产品弹药（手册真实参数）</h3>
+<p><b>M20</b>：航程 24km、18m/s、抗风 10.7m/s、1.4G 图传 20km+、7500mAh 电池、-10~40℃。<br><b>Z50</b>：-20~65℃、IP54，沙漠/严寒通吃。<br><b>固定翼</b>：翼展 134cm、起飞 3kg、巡航 60-70km/h、30 分钟、发射枪 50cm/1.8kg。<br><b>球机</b>：200/220/400mm，系留悬停 4 分钟+。<br><b>吊舱</b>：C01 Pro 60g IP65｜C13 176g 激光 1000m｜C14 199g 100 倍混合变焦 激光 1200m。<br><b>FPV</b>：6S 电池 1350mAh 135C、电机 1505 4500KV、电调 60/70/120A、F405 V3 飞控、ELRS 接收机。<br><b>光纤</b>：80g/km，整套方案可询。</p></div>
+
+<div class="card blk"><span class="tag">市场</span><h3>市场一句话</h3>
+<p><b>俄罗斯</b>：2025 年市场 6.6 亿美元、年增 9.6%，国家项目砸 1490 亿卢布扶持；≥250g 登记+飞行计划；进口走 EAC+诚实标签；付款用 CIPS 人民币。<br><b>阿联酋</b>：2025 年 1.6 亿美元、农业无人机年增 20%；联邦法 No.26/2022、GCAA/DCAA 双监管；进口 >250g 要 Product Status Statement+LOC；迪拜娱乐飞行仍禁止；罚则重（AED 5 万起）——只谈持牌商业客户。</p></div>
+
+<div class="card blk"><span class="tag">短语</span><h3>外语救命短语</h3>
+<p><b>EN</b>：Let me check with the factory and get back within 24 hours.（我去核实 24h 内回复）/ Could you send a photo/video?（发个照片/视频）/ We can solve this together.（我们一起解决）<br><b>RU</b>：Уточню у завода и отвечу в течение 24 часов.（问工厂 24h 回复）/ Пришлите фото или видео.（发照片或视频）<br><b>AR</b>：سأتحقق من المصنع وأرد عليك خلال 24 ساعة.（问工厂 24h 回复）</p></div>
+
+<div class="card blk"><span class="tag">模式</span><h3>双轨模式一句话</h3>
+<p><b>样品轨</b>：合规机型 1~2 台，工厂直发境外，全款预付 3~5 天发出，差价抵大货——让客户零风险起步。<br><b>大货轨</b>：EXW 中国交货，客户自己货代提货，30/70 付款，48h 带全检视频交货、签《交接单》风险转移——我们只做境内段，责任边界清晰。</p></div>
+</section>
+
+<nav id="bar">
+<button class="on" onclick="sw('p1',this)"><i>🧭</i>旅程</button>
+<button onclick="sw('p2',this)"><i>⚡</i>快答</button>
+<button onclick="sw('p3',this)"><i>📝</i>模板</button>
+<button onclick="sw('p4',this)"><i>🧰</i>工具卡</button>
+</nav>
+
+<script>
+function sw(id,btn){
+  document.querySelectorAll('.page').forEach(function(p){p.classList.remove('on')});
+  document.getElementById(id).classList.add('on');
+  document.querySelectorAll('nav#bar button').forEach(function(b){b.classList.remove('on')});
+  btn.classList.add('on');
+  window.scrollTo(0,0);
+}
+function copyMsg(btn){
+  var t=btn.closest('.msg').querySelector('.txt').innerText;
+  function done(){btn.textContent='已复制✓';btn.classList.add('ok');setTimeout(function(){btn.textContent='复制';btn.classList.remove('ok')},1500)}
+  function fb(){var ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){alert('请长按文字手动复制')}document.body.removeChild(ta)}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done).catch(fb)}else{fb()}
+}
+/* ===== 全局搜索 + 高亮 ===== */
+var q=document.getElementById('q'),cnt=document.getElementById('scnt'),chips=document.getElementById('schips');
+var pages=['p1','p2','p3','p4'],pname={'p1':'🧭旅程','p2':'⚡快答','p3':'📝模板','p4':'🧰工具卡'};
+var blks=document.querySelectorAll('.blk');
+blks.forEach(function(el){el.dataset.orig=el.innerHTML});
+function esc(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}
+function hl(el,kw){
+  el.innerHTML=el.dataset.orig;
+  if(!kw)return;
+  var re=new RegExp(esc(kw),'gi');
+  var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,null);
+  var nodes=[];while(w.nextNode()){if(re.test(w.currentNode.nodeValue))nodes.push(w.currentNode);re.lastIndex=0}
+  nodes.forEach(function(n){
+    var span=document.createElement('span');span.innerHTML=n.nodeValue.replace(re,function(m){return '<mark>'+m+'</mark>'});
+    n.parentNode.replaceChild(span,n);
+  });
+}
+function doSearch(){
+  var kw=q.value.trim();
+  var hitByPage={},total=0;
+  blks.forEach(function(el){
+    var txt=el.innerText||'';
+    var hit=kw&&txt.toLowerCase().indexOf(kw.toLowerCase())>=0;
+    /* .scn 场景标题：本身命中或后面的 msg 命中都显示 */
+    if(el.classList.contains('scn')&&kw&&!hit){
+      var nx=el.nextElementSibling;
+      if(nx&&nx.classList.contains('msg')&&(nx.innerText||'').toLowerCase().indexOf(kw.toLowerCase())>=0)hit=true;
+    }
+    if(kw){el.classList.toggle('hide',!hit)}else{el.classList.remove('hide')}
+    hl(el,hit?kw:'');
+    if(hit){total++;var pid=el.closest('.page').id;hitByPage[pid]=(hitByPage[pid]||0)+1}
+  });
+  /* 分组标题无命中内容时隐藏 */
+  document.querySelectorAll('h2.sec,h3.sub').forEach(function(h){
+    if(!kw){h.classList.remove('hide');return}
+    var n=h.nextElementSibling,ok=false;
+    while(n&&n.tagName!=='H2'&&n.tagName!=='SECTION'){
+      if(n.classList.contains('blk')&&!n.classList.contains('hide')){ok=true;break}
+      if(n.tagName==='NAV')break;
+      n=n.nextElementSibling;
+    }
+    h.classList.toggle('hide',!ok);
+  });
+  if(!kw){cnt.textContent='';chips.innerHTML='';return}
+  cnt.textContent=total?('共命中 '+total+' 处'):'没有命中，换个关键词试试（可搜中文/英文/参数）';
+  chips.innerHTML='';
+  var cur=null;document.querySelectorAll('.page.on').forEach(function(p){cur=p.id});
+  pages.forEach(function(pid){
+    if(hitByPage[pid]){
+      var b=document.createElement('button');
+      b.textContent=pname[pid]+' '+hitByPage[pid]+' 处'+(pid===cur?' · 本页':'');
+      b.onclick=function(){sw(pid,document.querySelectorAll('nav#bar button')[pages.indexOf(pid)]);window.scrollTo(0,0)};
+      chips.appendChild(b);
+    }
+  });
+}
+var timer=null;
+q.addEventListener('input',function(){clearTimeout(timer);timer=setTimeout(doSearch,180)});
+</script>
+</body>
+</html>
