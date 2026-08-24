@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>产品速查速发</title>
+<style>
+:root{--blue:#1a5fa8;--navy:#0f3d75;--ink:#22303e;--line:#dfe9f3;--bg:#f2f6fb}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.6;padding-bottom:30px}
+header{position:sticky;top:0;z-index:25;background:var(--navy);color:#fff;padding:10px 16px;display:flex;align-items:center;gap:10px}
+header h1{font-size:16px;flex:1}header small{font-size:11px;opacity:.85;display:block}
+header a{flex:none;color:#fff;font-size:12px;background:#1a5fa8;border-radius:6px;padding:5px 9px;text-decoration:none}
+#sbar{position:sticky;top:44px;z-index:24;background:#fff;border-bottom:1px solid var(--line);padding:8px 14px}
+#q{width:100%;padding:10px 14px;border:1.5px solid var(--line);border-radius:20px;font-size:15px;outline:none}
+#q:focus{border-color:var(--blue)}
+#cnt{font-size:12px;color:#7a8ca0;margin-top:4px}
+mark{background:#ffe08a;border-radius:3px;padding:0 1px}
+#cats{display:flex;gap:6px;overflow-x:auto;padding:8px 14px 2px;white-space:nowrap;-webkit-overflow-scrolling:touch}
+#cats button{flex:none;border:1px solid var(--line);background:#fff;border-radius:16px;font-size:13px;padding:5px 12px;color:#4a5b6d;cursor:pointer}
+#cats button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+#need{padding:4px 14px 8px;display:flex;gap:6px;flex-wrap:wrap}
+#need button{border:1px dashed #9dbddE;background:#eef6ff;border-radius:6px;font-size:12px;color:#1a5fa8;padding:3px 8px;cursor:pointer}
+.wrap{padding:0 14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;margin:12px 0;overflow:hidden}
+.card .hd{display:flex;align-items:center;gap:8px;padding:10px 13px;background:#eef4fa;flex-wrap:wrap}
+.card .hd b{font-size:15px;color:#14497f}
+.card .cat{font-size:11px;background:var(--navy);color:#fff;border-radius:4px;padding:1px 7px;flex:none}
+.card .pr{margin-left:auto;font-size:12.5px;color:#b3541e;font-weight:700}
+.tags{padding:6px 13px 0}
+.tags span{display:inline-block;background:#f0f6fd;border:1px solid #d7e7f7;color:#2c5f96;font-size:11.5px;border-radius:5px;padding:1px 7px;margin:2px 3px 2px 0}
+table.sp{border-collapse:collapse;width:100%;font-size:13px;margin-top:6px}
+table.sp td{border-top:1px solid #eef2f7;padding:5px 13px;vertical-align:top}
+table.sp td:first-child{color:#7a8ca0;width:38%;white-space:nowrap}
+.opt{font-size:12.5px;color:#5c6b7a;padding:6px 13px;background:#fafcfe}
+.opt b{color:#8a6d1f}
+.note2{font-size:11.5px;color:#c0392b;padding:0 13px 6px}
+.row{display:flex;gap:8px;padding:8px 13px 12px}
+.row button{flex:1;border:none;border-radius:8px;padding:9px 0;font-size:13.5px;cursor:pointer}
+.b1{background:var(--blue);color:#fff}.b2{background:#e8f1fa;color:#14497f}
+.row button.ok{background:#2c7a2c!important;color:#fff!important}
+.imgbox{height:0}
+.pimg{display:block;width:100%;max-height:220px;object-fit:contain;background:#fff;padding:8px 10px}
+#need button.on{background:var(--blue);border-color:var(--blue);color:#fff;border-style:solid}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<header><div style="flex:1"><h1>📦 产品速查速发</h1><small>搜关键词 → 点复制 → 直接发客户｜价格为内部参考，外发文字不含价</small></div><a href="index.html">⚡ 作战台</a></header>
+<div id="sbar">
+<input id="q" type="search" placeholder="🔍 搜：10寸 / FPV / 载重4kg / 热成像 / 20km / 4K / ELRS / 2810电机…">
+<div id="cnt"></div>
+</div>
+<div id="cats"></div>
+<div id="need"></div>
+<div class="wrap" id="list"></div>
+
+<script>
+/* ===== 产品数据（多供应商目录整合，按品类展示，不标供应商）===== */
+var OPT4='Options: AI locking module / IR thermal imaging module / Fiber-optic comm 3-30km / Payload dropper (max 7kg)';
+var P=[];
+function A(o){P.push(o)}
+
+/* ---- FPV 整机 ---- */
+A({c:'fpv',n:'5" FPV',p:'¥980',mq:'10pcs',kw:'5寸 五寸 穿越机 竞速 小型 500g 2207',
+tg:['载重500g','距离7km','续航9min','速度150km/h','2207电机'],
+s:[['电机','2207 高效电机'],['最大速度','150 km/h'],['最远距离','7 km'],['最大载重','500 g'],['续航','9 min（6S 2000mAh 空载）/ 4.25 min（载 0.5kg）'],['最大升限','约 3000 m']],o:OPT4});
+A({c:'fpv',n:'7" FPV',p:'¥1250',mq:'10pcs',kw:'7寸 七寸 2.5公斤 2810 中距',
+tg:['载重2.5kg','MTOW 4kg','距离20km','续航21min','速度165km/h','2810电机'],
+s:[['电机','2810 高效电机'],['最大速度','165 km/h'],['最远距离','20 km'],['最大载重','2.5 kg（MTOW 4 kg）'],['续航','21 min（6S 8000mAh）/ 15 min（满载 2kg，6S 10000mAh）'],['最大升限','约 5000 m']],o:OPT4});
+A({c:'fpv',n:'10" FPV',p:'¥1450',mq:'10pcs',kw:'10寸 十寸 4公斤 3115 主力款',
+tg:['载重4kg','MTOW 6kg','距离20km','续航22min','速度150km/h','3115电机'],
+s:[['电机','3115 高效电机'],['最大速度','150 km/h'],['最远距离','20 km'],['最大载重','4 kg（MTOW 6 kg）'],['续航','22 min（6S 8000mAh）/ 15 min（载 3.2kg，2×6S 6000mAh）'],['最大升限','约 5000 m']],o:OPT4});
+A({c:'fpv',n:'13" FPV',p:'¥1850',mq:'10pcs',kw:'13寸 十三寸 6.5公斤 4214 大载重',
+tg:['载重6.5kg','MTOW 10kg','距离20km','续航32min','速度130km/h','4214电机'],
+s:[['电机','4214 高效电机'],['最大速度','130 km/h'],['最远距离','20 km'],['最大载重','6.5 kg（MTOW 10 kg）'],['续航','32 min（6S 16000mAh）/ 22 min（载 4.5kg，2×6S 16000mAh）'],['最大升限','约 5000 m']],o:OPT4});
+A({c:'fpv',n:'15" FPV',p:'¥2450',mq:'10pcs',kw:'15寸 十五寸 9公斤 4715 重载',
+tg:['载重9kg','MTOW 13.5kg','距离20km','续航42min','速度125km/h','4715电机'],
+s:[['电机','4715 高效电机'],['最大速度','125 km/h'],['最远距离','20 km'],['最大载重','9 kg（MTOW 13.5 kg）'],['续航','42 min（8S 16000mAh）/ 22 min（载 6.5kg，2×8S 16000mAh）'],['最大升限','约 5000 m']],o:OPT4});
+A({c:'fpv',n:'18" FPV',p:'¥5350',mq:'10pcs',kw:'18寸 十八寸 10公斤 5215 碳纤维 旗舰 2.5W图传',
+tg:['载重10.5kg','MTOW 15.5kg','距离20km','续航45min','速度110km/h','碳纤维','2.5W图传'],
+s:[['电机','5215 350KV'],['机架','3K T300 碳纤维（臂厚 10mm）'],['飞控','F405（可升级 F22）｜电调 120A 独立'],['图传','2.5W 5.8G（48CH）｜相机 1500TVL 夜视（可选 1800TVL 星光）'],['最大速度 / 距离','110 km/h / 20 km'],['最大载重','10.5 kg（MTOW 15.5 kg）'],['续航','45 min（8S 22000mAh）/ 23 min（载 8.5kg）'],['桨 / 推荐电池','1865 碳纤尼龙桨 / 8S 16000 25C']],o:OPT4});
+A({c:'fpv',n:'Rocket Drone 火箭机',p:'询价',mq:'10pcs',kw:'火箭 高速 450g 抗风8级',
+tg:['速度60-100m/s','控制15km','图传15km','续航10min','抗风8级'],
+s:[['动力','FC130 6S 电机 / 25.2V 1500mAh'],['最大速度','60-100 m/s'],['续航','10 min'],['控制 / 图传距离','15 km / 15 km（5.8G）'],['视频','720p'],['抗风','8 级'],['净重','450 g'],['工作温度','-10 ~ 40°C'],['特点','极速、抗干扰、强抗风、远航']],o:''});
+
+/* ---- 图传 / 热成像 ---- */
+A({c:'vtx',n:'Walksnail Avatar GT Kit',p:'¥1280',mq:'10pcs',kw:'蜗牛 数字图传 高清 1080p walksnail',
+tg:['1080P','延迟22ms','FOV160°','索尼星光'],
+s:[['相机','1/1.8" Sony Starvis II，8MP，FOV 160°，F1.6'],['录像','1080P/60-120fps，720P/120fps'],['图传','5.725-5.850GHz，FCC <30dBm（峰值 33dBm）'],['延迟','平均 22ms'],['重量','相机 9.5g / VTX 41.6g（含天线）'],['兼容','Betaflight / iNav / ArduPilot 等，支持 Gyroflow']],o:''});
+A({c:'vtx',n:'Walksnail Avatar HD Pro Kit',p:'¥850',mq:'10pcs',kw:'蜗牛 数字图传 入门 性价比',
+tg:['1080P','延迟22ms','内置32G','双天线'],
+s:[['相机','1/1.8" Sony Starvis II，FOV 160°，F1.6'],['录像','1080P/60-120fps'],['VTX','Avatar V2 Pro 双天线，内置 32G 存储'],['延迟','平均 22ms'],['重量','VTX 15.4g'],['工作温度','-20 ~ 40°C']],o:''});
+A({c:'vtx',n:'Walksnail Moonlight Kit（星光 4K）',p:'¥995',mq:'10pcs',kw:'月光 星光级 4K 夜视 月光 kit',
+tg:['4K60fps','星光夜视','EIS防抖','延迟22ms'],
+s:[['传感器','星光级 1/1.8"，ISO 100-25600'],['录像','4K@30/60fps，150Mbps，H.264'],['防抖','内置 EIS + Gyroflow 支持'],['图传','5.725-5.850GHz，FCC <30dBm'],['延迟','平均 22ms'],['重量','总重 38.5g（不含天线）'],['存储','U3 MicroSD 最大 256G']],o:''});
+A({c:'vtx',n:'CADDX Eclipse 006HD 热成像套装',p:'¥4800',mq:'10pcs',kw:'热成像 红外 006 套装',
+tg:['热成像','50Hz','配Avatar GT'],
+s:[['热像模组','FT006-V3，50Hz，9.1mm F1.0'],['视场','48.3°×38.6°（H×V）'],['输出','PAL + UVC 可同时输出'],['功耗','<1.5W'],['工作温度','-20 ~ 50°C'],['图传','配 Avatar GT VTX，延迟 22ms']],o:''});
+A({c:'vtx',n:'CADDX Eclipse 009HD 热成像套装',p:'¥4900',mq:'10pcs',kw:'热成像 红外 009 960 高清热像',
+tg:['960×768','4倍变焦','UVC','AI盒'],
+s:[['分辨率','960×768（PixelPump），50Hz'],['变焦','1.0-4.0× 无级数字变焦（UVC 可控）'],['镜头','9.1mm F1.0，FOV 48.3°×38.6°'],['功能','亮度/对比度可调、5 种伪彩、图像镜像'],['工作温度','-20 ~ 50°C'],['图传','配 Avatar GT / Ascent GT Pro']],o:''});
+A({c:'vtx',n:'CADDX FN-Y0046 热成像相机',p:'¥4300',mq:'10pcs',kw:'热成像 640 独立相机 氧化钒',
+tg:['640×512','延迟<20ms','61g'],
+s:[['探测器','非制冷氧化钒红外焦平面'],['分辨率','640×512，50fps'],['镜头','9.1mm F1.0，FOV 48°×38.4°'],['延迟','<20ms'],['功耗 / 供电','<1.5W / 9-24V 宽压'],['重量','61 g']],o:''});
+A({c:'vtx',n:'DJI O4 Air Unit Pro',p:'¥1850',mq:'10pcs',kw:'大疆 O4 数字图传 4K120 15km',
+tg:['4K120fps','图传15km','延迟15ms','RockSteady'],
+s:[['相机','1/1.3" CMOS，4K/120fps，FOV 155°，f/2.8'],['图传','O4 数字图传，FCC 最远 15 km（CE/SRRC 8km）'],['直播画质','1080P/100fps H.265，码率 60Mbps'],['延迟','最低 15ms（竞速模式）'],['防抖','RockSteady 3.0+，D-Log M'],['重量','32g（含相机）'],['供电','7.4-26.4V']],o:''});
+A({c:'vtx',n:'CQ-256PIX 红外机芯',p:'¥1035',mq:'10pcs',kw:'红外机芯 256 低成本热像',
+tg:['256×192','人探测188m','14.5g','0.4W'],
+s:[['分辨率','256×192，12μm，50Hz'],['镜头','4.0mm F1.0，FOV 42°×32°'],['探测距离','人 ≤188m / 车 ≤277m（识别：94m / 138m）'],['功耗','0.4W（6V/80mA），供电 6-24V'],['尺寸 / 重量','21×21×25.7mm / 14.5g'],['工作温度','-20 ~ +50°C']],o:''});
+A({c:'vtx',n:'CQ-384PIX 红外机芯',p:'¥1610',mq:'10pcs',kw:'红外机芯 384 热像 俄语',
+tg:['384×288','人探测429m','十字分划','热点跟踪'],
+s:[['分辨率','384×288，NETD ≤40mk，50Hz'],['镜头','9.1mm F1.0，FOV 28.4°×21.5°'],['探测距离','人 ≤429m / 车 ≤631m（识别：214m / 315m）'],['功能','6 种伪彩、7 种十字分划、热点跟踪'],['语言','俄语 / 英语（默认俄语）'],['重量','39.2g'],['供电','5-24V，1.3W']],o:''});
+A({c:'vtx',n:'CQ-640PIX 红外机芯',p:'¥2185',mq:'10pcs',kw:'红外机芯 640 高端热像',
+tg:['640×512','人探测429m','大视场'],
+s:[['分辨率','640×512，NETD ≤40mk，50Hz'],['镜头','9.1mm F1.0，FOV 45.76°×37.31°'],['探测距离','人 ≤429m / 车 ≤631m（识别：214m / 315m）'],['功能','6 种伪彩、十字分划、热点跟踪'],['语言','俄语 / 英语'],['重量','40.2g']],o:''});
+
+/* ---- 光纤 ---- */
+var FB=[[5,2000],[10,3800],[15,5250],[20,6000],[25,7500],[30,9000],[35,10500],[40,12000],[50,15000]];
+FB.forEach(function(x){
+A({c:'fiber',n:x[0]+'km 光纤桶',p:'¥'+x[1],mq:'10pcs',kw:'光纤 光缆 抗干扰 系留 '+x[0]+'公里 G657',
+tg:[x[0]+'km','80g/km','抗无线电干扰'],
+s:[['型号','FC-0.28-'+x[0]],['长度',x[0]+' km（'+(x[0]*1000)+' 米）'],['光纤类型','G657A2'],['单位重量','80 g/km'],['光缆外径','0.28 mm ±0.1'],['外壳','树脂'],['工作温度','-40 ~ +85°C'],['接口','FC']],o:'',warn:'原材料价格波动，大单请实时核价'});
+});
+A({c:'fiber',n:'高清版天空端（光纤图传）',p:'¥699',mq:'10pcs',kw:'天空端 高清 光纤图传 air unit',
+tg:['高清版','TTL接口'],s:[['品名','Air Unit 天空端（高清版）'],['接口','TTL'],['用途','配套光纤桶实现抗干扰图传']],o:'',warn:'原材料价格波动，大单请实时核价'});
+A({c:'fiber',n:'高清版地面端（光纤图传）',p:'¥420',mq:'10pcs',kw:'地面端 高清 光纤图传 ground unit',
+tg:['高清版','有线/无线'],s:[['品名','Ground Unit 地面端（高清版）'],['光纤接口','FC / TTL / Cable'],['连接方式','支持有线 / 无线']],o:'',warn:'原材料价格波动，大单请实时核价'});
+A({c:'fiber',n:'模拟版天空端（光纤图传）',p:'¥300',mq:'10pcs',kw:'天空端 模拟 低成本',
+tg:['模拟版','TTL接口'],s:[['品名','Air Unit 天空端（模拟版）'],['接口','TTL']],o:'',warn:'原材料价格波动，大单请实时核价'});
+A({c:'fiber',n:'模拟版地面端（光纤图传）',p:'¥300',mq:'10pcs',kw:'地面端 模拟 低成本',
+tg:['模拟版','有线/无线'],s:[['品名','Ground Unit 地面端（模拟版）'],['光纤接口','FC / TTL / Cable'],['连接方式','支持有线 / 无线']],o:'',warn:'原材料价格波动，大单请实时核价'});
+
+/* ---- 遥控器（RadioMaster 系列）---- */
+A({c:'radio',n:'T8L ExpressLRS 遥控器',p:'¥450',mq:'10pcs',img:'rd_t8l.png',kw:'t8l 遥控器 elrs 手控 游戏手柄 hall',
+tg:['ELRS 3.0','HALL摇杆','TMR开关','边乐系统'],
+s:[['协议','ExpressLRS 3.0 高频头内置'],['摇杆','CNC 云台 + HALL 传感器'],['握把','可更换磁吸侧握把（游戏手柄式）'],['开关','TMR 金属拨杆'],['电池','18650×2，Type-C 充电'],['系统','EdgeTX，支持边乐'],['重量','523.8 g']],o:''});
+A({c:'radio',n:'GX12 Crush 多巴胺遥控器',p:'¥1080',mq:'10pcs',img:'rd_gx12cr.jpeg',kw:'gx12 crush 多巴胺 双频 高端 竞速',
+tg:['2.4G+900M双频','多巴胺配色','3.2W大功率'],
+s:[['协议','2.4GHz + 900MHz 双协议'],['功率','2.4G 3.2W / 900M 1W'],['摇杆','AG01 霍尔摇杆'],['特点','多巴胺撞色、金属拨杆、EdgeTX']],o:''});
+A({c:'radio',n:'GX12 双频遥控器',p:'¥1080',mq:'10pcs',img:'rd_gx12db.jpeg',kw:'gx12 双频 2.4g 900m 全能',
+tg:['2.4G+900M双频','3.2W大功率','EdgeTX'],
+s:[['协议','2.4GHz + 900MHz 双协议'],['功率','2.4G 3.2W / 900M 1W'],['系统','EdgeTX'],['用途','一机兼容两套接收机生态']],o:''});
+A({c:'radio',n:'TX15 ExpressLRS 遥控器',p:'¥580',mq:'10pcs',img:'rd_tx15.jpeg',kw:'tx15 elrs 轻量 便携',
+tg:['ELRS 3.0','轻量化','EdgeTX'],
+s:[['协议','ExpressLRS 3.0 内置'],['系统','EdgeTX'],['特点','轻量便携，适合外场作业']],o:''});
+A({c:'radio',n:'TX15 Max ExpressLRS 遥控器',p:'¥650',mq:'10pcs',img:'rd_tx15max.jpeg',kw:'tx15 max elrs 大屏',
+tg:['ELRS 3.0','加大屏幕','EdgeTX'],
+s:[['协议','ExpressLRS 3.0 内置'],['系统','EdgeTX'],['特点','TX15 大屏增强版']],o:''});
+A({c:'radio',n:'MT12 枪控 + ER3C-i 接收机套装',p:'¥390',mq:'10pcs',img:'rd_mt12.png',kw:'mt12 枪控 车船 地面载具 elrs 套装',
+tg:['枪式手柄','ELRS','车/船适用','含接收机'],
+s:[['形态','枪式遥控器（车/船/地面载具）'],['协议','ExpressLRS 内置'],['套装','含 ER3C-i 接收机'],['特点','单手操控，适合 FPV 车与船']],o:''});
+A({c:'radio',n:'Pocket CC2500 透明版',p:'¥320',mq:'10pcs',img:'rd_pkcc.png',kw:'pocket cc2500 透明 迷你 frsky 口袋',
+tg:['口袋尺寸','CC2500','透明壳'],
+s:[['协议','CC2500 多协议（兼容 Frsky）'],['尺寸','口袋便携'],['特点','透明外壳']],o:''});
+A({c:'radio',n:'Pocket ELRS 透明版',p:'¥320',mq:'10pcs',img:'rd_pkelrs.png',kw:'pocket elrs 透明 迷你 口袋',
+tg:['口袋尺寸','ELRS','透明壳'],
+s:[['协议','ExpressLRS 内置'],['尺寸','口袋便携'],['特点','透明外壳']],o:''});
+A({c:'radio',n:'Pocket ELRS 炭灰版',p:'¥320',mq:'10pcs',img:'rd_pkch.jpeg',kw:'pocket elrs 炭灰 迷你',
+tg:['口袋尺寸','ELRS'],
+s:[['协议','ExpressLRS 内置'],['尺寸','口袋便携']],o:''});
+A({c:'radio',n:'Pocket Crush 遥控器',p:'¥350',mq:'10pcs',img:'rd_pkcr.jpeg',kw:'pocket crush 迷你 撞色',
+tg:['口袋尺寸','撞色'],
+s:[['协议','ExpressLRS 内置'],['尺寸','口袋便携'],['特点','Crush 撞色设计']],o:''});
+A({c:'radio',n:'Boxer 4-in-1 遥控器',p:'¥780',mq:'10pcs',img:'rd_boxer41.png',kw:'boxer 4in1 多协议 frsky futaba 全能',
+tg:['4合1多协议','ELRS','EdgeTX'],
+s:[['协议','4-in-1 多协议模块内置'],['系统','EdgeTX'],['特点','一台兼容主流协议']],o:''});
+A({c:'radio',n:'Boxer ExpressLRS 遥控器',p:'¥730',mq:'10pcs',img:'rd_boxer.png',kw:'boxer elrs 主力 长航 12通道',
+tg:['ELRS 3.0','12通道','EdgeTX','长续航'],
+s:[['协议','ExpressLRS 3.0 内置'],['通道','12 通道'],['系统','EdgeTX'],['电池','18650×2，长续航'],['特点','主力机型，口碑稳定']],o:''});
+A({c:'radio',n:'Boxer ELRS 透明版',p:'¥730',mq:'10pcs',img:'rd_boxertp.png',kw:'boxer elrs 透明 限量',
+tg:['ELRS 3.0','透明壳'],
+s:[['协议','ExpressLRS 3.0 内置'],['特点','透明外壳版']],o:''});
+A({c:'radio',n:'Boxer MAX ExpressLRS 遥控器',p:'¥850',mq:'10pcs',img:'rd_boxermax.png',kw:'boxer max elrs 加强 大屏',
+tg:['ELRS 3.0','MAX加强','大屏'],
+s:[['协议','ExpressLRS 3.0 内置'],['特点','Boxer 加强版，更大屏幕与电池']],o:''});
+A({c:'radio',n:'TX12 MKII ExpressLRS EdgeTX',p:'¥480',mq:'10pcs',img:'rd_tx12.jpeg',kw:'tx12 mkii elrs edgetx 入门 性价比',
+tg:['ELRS','EdgeTX','性价比'],
+s:[['协议','ExpressLRS 内置'],['系统','EdgeTX'],['特点','入门高性价比机型']],o:''});
+A({c:'radio',n:'Zorro 4-in-1 遥控器',p:'¥520',mq:'10pcs',img:'rd_zorro.jpeg',kw:'zorro 4in1 多协议 游戏手柄',
+tg:['4合1多协议','手柄形态'],
+s:[['协议','4-in-1 多协议内置'],['形态','游戏手柄式'],['特点','小巧便携']],o:''});
+A({c:'radio',n:'TX16S MKII HALL V4.0 4-in-1',p:'¥1150',mq:'10pcs',img:'rd_tx16s.jpeg',kw:'tx16s mkii hall 4in1 旗舰 全功能',
+tg:['旗舰','HALL摇杆','4合1','EdgeTX'],
+s:[['协议','4-in-1 多协议内置'],['摇杆','HALL 霍尔传感器 V4.0'],['系统','EdgeTX，彩色触屏'],['特点','全功能旗舰控']],o:''});
+A({c:'radio',n:'TX16S MKII MAX HALL V4.0 4-in-1',p:'¥1250',mq:'10pcs',img:'rd_tx16s.jpeg',kw:'tx16s mkii max hall 4in1 旗舰 加强',
+tg:['旗舰MAX','HALL摇杆','4合1'],
+s:[['协议','4-in-1 多协议内置'],['摇杆','HALL V4.0'],['特点','TX16S MAX 加强版']],o:''});
+A({c:'radio',n:'TX16S MKII MAX AG01 云台 4-in-1',p:'¥1450',mq:'10pcs',img:'rd_tx16s_ag.jpeg',kw:'tx16s mkii max ag01 云台 顶配',
+tg:['AG01云台','顶配','4合1'],
+s:[['协议','4-in-1 多协议内置'],['摇杆','AG01 精密云台摇杆'],['特点','顶配版，操控精度最高']],o:''});
+
+/* ---- 高频头 / 天线（模块）---- */
+A({c:'module',n:'Nomad 双1W Gemini 2.4G ELRS 高频头',p:'¥520',mq:'10pcs',img:'md_nomad.png',kw:'nomad gemini 1w 双功放 elrs 高频头 大功率',
+tg:['双1W输出','Gemini','大功率远距'],
+s:[['协议','ExpressLRS 2.4GHz'],['功率','双 1W（Gemini 双路）'],['用途','远距离飞行增程']],o:''});
+A({c:'module',n:'Ranger 2.4G ELRS 高频头',p:'¥260',mq:'10pcs',img:'md_ranger.jpeg',kw:'ranger elrs 高频头 2.4g 增程',
+tg:['1W输出','JR仓'],
+s:[['协议','ExpressLRS 2.4GHz'],['功率','1W'],['安装','标准 JR 仓']],o:''});
+A({c:'module',n:'Ranger 高频头入门套装',p:'¥310',mq:'10pcs',img:'md_ranger_cb.jpeg',kw:'ranger elrs 套装 入门 combo 含接收',
+tg:['含接收机','入门套装'],
+s:[['内容','Ranger 高频头 + 配套接收机'],['协议','ExpressLRS 2.4GHz']],o:''});
+A({c:'module',n:'Ranger Micro 2.4G ELRS 高频头',p:'¥230',mq:'10pcs',img:'md_ranger_micro.jpeg',kw:'ranger micro elrs 高频头 微型',
+tg:['微型','1W'],
+s:[['协议','ExpressLRS 2.4GHz'],['特点','Micro 紧凑版']],o:''});
+A({c:'module',n:'Ranger Micro 高频头套装',p:'¥280',mq:'10pcs',img:'md_ranger_micro_cb.jpeg',kw:'ranger micro elrs 套装 combo',
+tg:['微型','含接收机'],
+s:[['内容','Ranger Micro + 接收机']],o:''});
+A({c:'module',n:'Ranger Nano 2.4G ELRS 高频头',p:'¥200',mq:'10pcs',img:'md_ranger_nano.jpeg',kw:'ranger nano elrs 高频头 最小',
+tg:['Nano最小','轻量'],
+s:[['协议','ExpressLRS 2.4GHz'],['特点','Nano 最小尺寸']],o:''});
+A({c:'module',n:'Ranger Nano 高频头套装',p:'¥250',mq:'10pcs',img:'md_ranger_nano_cb.jpeg',kw:'ranger nano elrs 套装 combo',
+tg:['Nano','含接收机'],
+s:[['内容','Ranger Nano + 接收机']],o:''});
+A({c:'module',n:'Micro/Nano 4-in-1 多协议高频头',p:'¥330',mq:'10pcs',img:'md_4in1.jpeg',kw:'4in1 多协议 高频头 jr nano 兼容',
+tg:['4合1多协议','JR/Nano仓'],
+s:[['协议','4-in-1 多协议'],['安装','JR 仓与 Nano 仓双兼容']],o:''});
+A({c:'module',n:'2.4GHz Moxon 天线 RP-SMA',p:'¥85',mq:'20pcs',img:'md_moxon.png',kw:'moxon 天线 2.4g rp-sma 定向 增程',
+tg:['定向增益','RP-SMA'],
+s:[['频段','2.4GHz'],['类型','Moxon 定向天线'],['接口','RP-SMA']],o:''});
+A({c:'module',n:'2.4GHz T 型天线 RP-SMA',p:'¥55',mq:'20pcs',img:'md_tant.png',kw:'t天线 2.4g rp-sma 全向',
+tg:['全向','RP-SMA'],
+s:[['频段','2.4GHz'],['类型','T 型天线'],['接口','RP-SMA']],o:''});
+A({c:'module',n:'Bandit 915MHz Moxon 天线 SMA',p:'¥85',mq:'20pcs',img:'md_bandit_moxon.png',kw:'bandit 915m 天线 moxon sma 长航时',
+tg:['915MHz','定向','SMA'],
+s:[['频段','915MHz'],['类型','Moxon 定向天线'],['接口','SMA']],o:''});
+
+/* ---- 接收机 ---- */
+A({c:'rx',n:'XR1 Nano 多频 ELRS 接收机',p:'¥95',mq:'20pcs',img:'rx_xr1.jpeg',kw:'xr1 nano elrs 多频 接收机 双频',
+tg:['多频','Nano','ELRS'],
+s:[['协议','ExpressLRS 多频'],['尺寸','Nano 微型'],['用途','穿越机/固定翼通用']],o:''});
+A({c:'rx',n:'XR2 Nano 2.4G ELRS 接收机',p:'¥85',mq:'20pcs',img:'rx_xr2.png',kw:'xr2 nano elrs 2.4g 接收机',
+tg:['2.4G','Nano','ELRS'],
+s:[['协议','ExpressLRS 2.4GHz'],['尺寸','Nano']],o:''});
+A({c:'rx',n:'RP3-H ELRS 接收机',p:'¥90',mq:'20pcs',img:'rx_rp3h.png',kw:'rp3-h elrs 接收机 hall',
+tg:['ELRS','2.4G'],
+s:[['协议','ExpressLRS 2.4GHz']],o:''});
+A({c:'rx',n:'R63 D8/D16/SFHSS 接收机',p:'询价',mq:'20pcs',kw:'r63 frsky d8 d16 sfhss 接收机',
+tg:['Frsky兼容','三协议'],
+s:[['协议','D8 / D16 / SFHSS'],['兼容','Frsky 老系统替换']],o:''});
+A({c:'rx',n:'R85C D8/D16/SFHSS 接收机（外置天线）',p:'¥75',mq:'20pcs',img:'rx_r85c.jpeg',kw:'r85c frsky d16 sfhss 接收机 外置天线 车控',
+tg:['Frsky兼容','外置天线','配4in1车控'],
+s:[['协议','D8 / D16 / SFHSS'],['天线','外置天线'],['用途','配套 4in1 地面遥控']],o:''});
+A({c:'rx',n:'R81 V2 D8/D16/SFHSS 接收机',p:'¥60',mq:'20pcs',img:'rx_r81.jpeg',kw:'r81 v2 frsky 接收机 8通道',
+tg:['8通道','Frsky兼容'],
+s:[['协议','D8 / D16 / SFHSS'],['通道','8CH']],o:''});
+A({c:'rx',n:'R84 V2 D8/D16/SFHSS 接收机',p:'¥68',mq:'20pcs',img:'rx_r84.jpeg',kw:'r84 v2 frsky 接收机',
+tg:['Frsky兼容'],
+s:[['协议','D8 / D16 / SFHSS']],o:''});
+A({c:'rx',n:'R86 V2 D8/D16/SFHSS 接收机',p:'¥65',mq:'20pcs',img:'rx_r86.jpeg',kw:'r86 v2 frsky 接收机',
+tg:['Frsky兼容'],
+s:[['协议','D8 / D16 / SFHSS']],o:''});
+A({c:'rx',n:'R86C V2 D8/D16/SFHSS 接收机',p:'¥68',mq:'20pcs',img:'rx_r86c.png',kw:'r86c v2 frsky 接收机',
+tg:['Frsky兼容'],
+s:[['协议','D8 / D16 / SFHSS']],o:''});
+A({c:'rx',n:'R88 V2 D8/D16/SFHSS 接收机',p:'¥72',mq:'20pcs',img:'rx_r88.jpeg',kw:'r88 v2 frsky 接收机 8通道',
+tg:['Frsky兼容'],
+s:[['协议','D8 / D16 / SFHSS']],o:''});
+A({c:'rx',n:'ER4 ExpressLRS 接收机',p:'¥55',mq:'20pcs',img:'rx_er4.jpeg',kw:'er4 elrs 接收机 pwm 4通道',
+tg:['PWM','4CH','ELRS'],
+s:[['协议','ExpressLRS'],['输出','PWM 4CH'],['重量','0.8 g']],o:''});
+A({c:'rx',n:'ER6 ExpressLRS 接收机',p:'¥60',mq:'20pcs',img:'rx_er6.jpeg',kw:'er6 elrs 接收机 pwm 6通道',
+tg:['PWM','6CH','ELRS'],
+s:[['协议','ExpressLRS'],['输出','PWM 6CH']],o:''});
+A({c:'rx',n:'ER6-G ExpressLRS 接收机',p:'¥65',mq:'20pcs',img:'rx_er6g.jpeg',kw:'er6-g elrs 接收机 陀螺仪',
+tg:['PWM 6CH','带陀螺仪'],
+s:[['协议','ExpressLRS'],['输出','PWM 6CH'],['特点','内置陀螺仪（固定翼自稳）']],o:''});
+A({c:'rx',n:'ER6-GV ExpressLRS 接收机',p:'¥68',mq:'20pcs',img:'rx_er6gv.jpeg',kw:'er6-gv elrs 接收机 陀螺仪 变距',
+tg:['PWM 6CH','陀螺仪+'],
+s:[['协议','ExpressLRS'],['输出','PWM 6CH'],['特点','陀螺仪增强版']],o:''});
+A({c:'rx',n:'ER8 ExpressLRS 接收机',p:'¥70',mq:'20pcs',img:'rx_er8.png',kw:'er8 elrs 接收机 pwm 8通道',
+tg:['PWM','8CH','ELRS'],
+s:[['协议','ExpressLRS'],['输出','PWM 8CH']],o:''});
+A({c:'rx',n:'ER3Ci ELRS 接收机（内置天线）',p:'¥50',mq:'20pcs',img:'rx_er3ci.png',kw:'er3ci elrs 接收机 内置天线 车控',
+tg:['内置天线','配4in1车控'],
+s:[['协议','ExpressLRS'],['天线','内置'],['用途','配套 4in1 地面遥控']],o:''});
+A({c:'rx',n:'ER5Ci ELRS 接收机（内置天线）',p:'¥55',mq:'20pcs',img:'rx_er5ci.png',kw:'er5ci elrs 接收机 内置天线',
+tg:['内置天线','车控'],
+s:[['协议','ExpressLRS'],['天线','内置']],o:''});
+A({c:'rx',n:'ER5C-V2 ELRS 接收机（外置天线）',p:'¥58',mq:'20pcs',img:'rx_er5cv2.png',kw:'er5c v2 elrs 接收机 外置天线',
+tg:['外置天线','车控'],
+s:[['协议','ExpressLRS'],['天线','外置']],o:''});
+A({c:'rx',n:'ER5A-V2 ELRS 接收机（外置天线）',p:'¥58',mq:'20pcs',img:'rx_er5av2.png',kw:'er5a v2 elrs 接收机 外置天线',
+tg:['外置天线'],
+s:[['协议','ExpressLRS'],['天线','外置']],o:''});
+A({c:'rx',n:'RP1 V2 ELRS 2.4G Nano 接收机',p:'¥45',mq:'20pcs',img:'rx_rp1.png',kw:'rp1 v2 elrs nano 接收机 超轻',
+tg:['Nano','超轻','ELRS'],
+s:[['协议','ExpressLRS 2.4GHz'],['尺寸','Nano'],['重量','0.35 g']],o:''});
+A({c:'rx',n:'RP2 V2 ELRS 2.4G Nano 接收机',p:'¥48',mq:'20pcs',img:'rx_rp2.png',kw:'rp2 v2 elrs nano 接收机',
+tg:['Nano','ELRS'],
+s:[['协议','ExpressLRS 2.4GHz'],['尺寸','Nano']],o:''});
+A({c:'rx',n:'RP3 V2 ELRS 2.4G Nano 接收机',p:'¥50',mq:'20pcs',img:'rx_rp3.png',kw:'rp3 v2 elrs nano 接收机',
+tg:['Nano','ELRS'],
+s:[['协议','ExpressLRS 2.4GHz'],['尺寸','Nano']],o:''});
+A({c:'rx',n:'RP4TD ELRS 2.4G Nano 接收机',p:'¥55',mq:'20pcs',img:'rx_rp4td.png',kw:'rp4td elrs nano 接收机 遥测',
+tg:['Nano','遥测','ELRS'],
+s:[['协议','ExpressLRS 2.4GHz'],['特点','带遥测增强']],o:''});
+
+/* ---- 电机 ---- */
+var MOT=[[ '2807',40],['2809',43],['2810',44],['2812',45],['3110',47],['3115',50],['3314',55],['4214',90],['4315',105],['4320',115],['3215',53],['2207',55],['1404',55],['4325',130]];
+MOT.forEach(function(m){
+A({c:'motor',n:m[0]+' 无刷电机',p:'¥'+m[1],mq:'20pcs',img:'motor.png',kw:m[0]+' 电机 motor 无刷 定制kv',
+tg:[m[0],'支持KV定制','支持Logo定制'],
+s:[['型号',m[0]],['定制','支持 KV 值定制 + Logo 定制'],['适用',m[0].slice(0,2)+'寸级机型参考：'+({ '22':'5寸','28':'7寸','31':'10寸','33':'13寸','42':'13-15寸','43':'15-18寸','14':'3寸','32':'12寸'}[m[0].slice(0,2)]||'')]]});
+});
+
+/* ---- 直升机飞控 ---- */
+A({c:'heli',n:'Nexus-X 直升机飞控',p:'¥313',mq:'13pcs',img:'heli_nexus.jpeg',kw:'nexus-x 直升机 飞控 helicopter 五色彩',
+tg:['5色可选','直升机专用','含全套配件'],
+s:[['品名','Nexus-X Helicopter Flight Controller'],['配色','灰/金/红/蓝/紫 5 色'],['包装内含','飞控×1、JST-GH 4线尾线×3、舵机转接线、USB-C 延长线、DSM 遥测线、电压遥测线、3M 胶、热缩管等']],o:''});
+A({c:'heli',n:'Nexus-XR 直升机飞控（含接收机）',p:'¥317',mq:'13pcs',img:'heli_nexusxr.jpeg',kw:'nexus-xr 直升机 飞控 含接收机 receiver',
+tg:['含接收机','5色可选','直升机专用'],
+s:[['品名','Nexus-XR Helicopter Flight Controller with Receiver'],['配色','灰/金/红/蓝/紫 5 色'],['包装内含','飞控（内置接收机）×1、JST-GH 尾线×3、舵机转接线、USB-C 延长线、遥测线等']],o:''});
+
+/* ===== 图片映射（给 Part1 已有条目补图）===== */
+var IMG={'5" FPV':'fpv5.png','7" FPV':'fpv5.png','10" FPV':'fpv10.png','13" FPV':'fpv13.png','15" FPV':'fpv15.png','18" FPV':'fpv15.png','Rocket Drone 火箭机':'fpv_rocket.png',
+'Walksnail Avatar GT Kit':'vtx_gt.png','Walksnail Avatar HD Pro Kit':'vtx_hdpro.jpeg','Walksnail Moonlight Kit（星光 4K）':'vtx_moon.jpeg','CADDX Eclipse 006HD 热成像套装':'vtx_006.png','CADDX Eclipse 009HD 热成像套装':'vtx_009.png','CADDX FN-Y0046 热成像相机':'vtx_fn46.png','DJI O4 Air Unit Pro':'vtx_o4.png',
+'高清版天空端（光纤图传）':'fiber_air_hd.jpeg','高清版地面端（光纤图传）':'fiber_gnd_hd.jpeg','模拟版天空端（光纤图传）':'fiber_air_an.png','模拟版地面端（光纤图传）':'fiber_gnd_an.png'};
+P.forEach(function(x){ if(!x.img && IMG[x.n]) x.img=IMG[x.n]; if(x.c==='fiber'&&x.n.indexOf('光纤桶')>-1) x.img='fiber.jpeg'; });
+
+/* ===== 渲染 ===== */
+var CATS={fpv:'FPV整机',vtx:'图传/热成像',fiber:'光纤',radio:'遥控器',module:'高频头/天线',rx:'接收机',motor:'电机',heli:'直升机'};
+var ENK={'电机':'Motor','机架':'Frame','飞控':'Flight Controller','电调':'ESC','图传':'Video TX','相机':'Camera','最大速度':'Max Speed','最远距离':'Max Range','最大载重':'Max Payload','续航':'Flight Time','最大升限':'Max Altitude','桨 / 推荐电池':'Prop / Battery','动力':'Power','控制 / 图传距离':'Control / Video Range','视频':'Video','抗风':'Wind Resistance','净重':'Net Weight','工作温度':'Operating Temp','特点':'Features','录像':'Recording','延迟':'Latency','重量':'Weight','兼容':'Compatible','传感器':'Sensor','防抖':'Stabilization','存储':'Storage','热像模组':'Thermal Module','视场':'FOV','输出':'Output','功耗':'Power Consumption','探测器':'Detector','分辨率':'Resolution','镜头':'Lens','功能':'Functions','语言':'Language','尺寸 / 重量':'Size / Weight','探测距离':'Detection Range','供电':'Power Input','供电 / 供电':'Power','型号':'Model','长度':'Length','光纤类型':'Fiber Type','单位重量':'Unit Weight','光缆外径':'Cable OD','外壳':'Jacket','接口':'Connector','品名':'Item','用途':'Application','光纤接口':'Fiber Port','连接方式':'Connection','摇杆':'Gimbals','握把':'Grips','开关':'Switches','电池':'Battery','系统':'System','通道':'Channels','安装':'Mount','内容':'Includes','频段':'Band','类型':'Type','定制':'Customization','适用':'Application','配色':'Colors','包装内含':'In the Box','天线':'Antenna','输出':'Output','尺寸':'Size'};
+var ENV=[['高效电机','high-efficiency motor'],['约 ','approx. '],['空载','no-load'],['满载','full load'],['载 ','payload '],['人 ','person '],['车 ','vehicle '],['识别：','recognition: '],['伪彩','color palettes'],['十字分划','crosshair reticles'],['热点跟踪','hotspot tracking'],['俄语','Russian'],['英语','English'],['默认','default: '],['含天线','incl. antenna'],['不含天线','excl. antenna'],['非制冷氧化钒红外焦平面','uncooled VOx IR focal plane array'],['宽压','wide input'],['抗无线电干扰','immune to radio jamming'],['可升级','upgradable'],['独立','independent'],['夜视','night vision'],['星光','starlight'],['可选','optional'],['总重','total weight'],['含相机','incl. camera'],['配套光纤桶实现抗干扰图传','works with fiber spool for jam-proof video link'],['支持有线 / 无线','supports wired / wireless'],['内置','built-in'],['外置','external'],['双天线','dual antenna'],['支持 ','supports '],['英寸',' inch'],['寸',' inch'],['种',' types'],['× ',' × '],['（','（'],['级','level']];
+var NEEDS=[['载重4kg以上',function(x){return /载重([4-9]|[1-9]\d)/.test(x.tg.join())&&x.c==='fpv'}],['续航30min以上',function(x){return /续航([3-9]\d)/.test(x.tg.join())}],['热成像',function(x){return /热像|红外/.test(x.n+x.kw+x.tg.join())}],['远距20km',function(x){return /20\s*km|20km|距离20/.test(x.tg.join()+x.s.join())}],['ELRS生态',function(x){return /elrs/i.test(x.n+x.kw+x.s.join())}],['抗干扰光纤',function(x){return x.c==='fiber'}]];
+var curCat='all',curNeed=null;
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function enCard(x){
+var L=[x.n.replace(/（[^）]*）/g,'').trim()+' — Specification:'];
+x.s.forEach(function(r){
+var k=ENK[r[0]]||r[0];
+var v=String(r[1]);ENV.forEach(function(pp){v=v.split(pp[0]).join(pp[1])});
+L.push('• '+k+': '+v);
+});
+if(x.o)L.push('• '+x.o);
+L.push('MOQ: '+(x.mq||'—')+'. EXW China, lead time depends on quantity.');
+L.push('Need a formal quotation? Tell me the quantity and destination.');
+return L.join('\n');
+}
+function render(){
+var kw=document.getElementById('q').value.trim().toLowerCase(),html='',n=0;
+P.forEach(function(x,i){
+if(curCat!=='all'&&x.c!==curCat)return;
+if(curNeed&&!NEEDS[curNeed][1](x))return;
+var hay=(x.n+' '+x.kw+' '+x.tg.join(' ')+' '+x.s.map(function(r){return r[0]+r[1]}).join(' ')+' '+(x.o||'')).toLowerCase();
+if(kw&&hay.indexOf(kw)<0)return;
+n++;
+var img=x.img?'<img class="pimg" loading="lazy" src="img/'+x.img+'" alt="">':'';
+var rows=x.s.map(function(r){return '<tr><td>'+esc(r[0])+'</td><td>'+esc(r[1])+'</td></tr>'}).join('');
+html+='<div class="card" data-i="'+i+'"><div class="hd"><span class="cat">'+CATS[x.c]+'</span><b>'+esc(x.n)+'</b><span class="pr">内部 '+esc(x.p)+'</span></div>'+img+'<div class="tags">'+x.tg.map(function(t){return '<span>'+esc(t)+'</span>'}).join('')+'</div><table class="sp">'+rows+'</table>'+(x.o?'<div class="opt"><b>可选件：</b>'+esc(x.o)+'</div>':'')+(x.warn?'<div class="note2">⚠ '+esc(x.warn)+'</div>':'')+'<div class="row"><button class="b1" onclick="cpEn(this,'+i+')">复制 EN 产品卡（外发·无价）</button><button class="b2" onclick="cpCn(this,'+i+')">复制中文全卡（内部）</button></div></div>';
+});
+document.getElementById('list').innerHTML=html||'<div style="text-align:center;color:#7a8ca0;padding:40px 0">没有匹配的产品，换个关键词试试</div>';
+document.getElementById('cnt').textContent='共 '+P.length+' 款产品'+(kw||curCat!=='all'||curNeed?'｜命中 '+n+' 款':'');
+if(kw)hl(kw);
+}
+function hl(kw){
+document.querySelectorAll('#list .card').forEach(function(el){
+if(!el.dataset.orig)el.dataset.orig=el.innerHTML;
+el.innerHTML=el.dataset.orig;
+var rx=new RegExp(kw.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi');
+(function walk(node){
+node.childNodes.forEach(function(c){
+if(c.nodeType===3){var t=c.nodeValue;if(rx.test(t)){var s=document.createElement('span');s.innerHTML=t.replace(rx,'<mark>$&</mark>');c.replaceWith(...s.childNodes)}}
+else if(c.nodeType===1&&c.tagName!=='MARK'&&c.tagName!=='IMG'&&c.tagName!=='BUTTON')walk(c);
+});})(el);
+});
+}
+function toast(btn,txt){var o=btn.textContent;btn.classList.add('ok');btn.textContent=txt;setTimeout(function(){btn.classList.remove('ok');btn.textContent=o},1500)}
+function cp(txt,btn,ok){
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){toast(btn,ok)},function(){fb(txt,btn,ok)})}
+else fb(txt,btn,ok);
+}
+function fb(txt,btn,ok){var ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();toast(btn,ok)}
+function cpEn(btn,i){cp(enCard(P[i]),btn,'✓ 已复制，可粘贴发客户')}
+function cpCn(btn,i){var x=P[i];var L=['【'+CATS[x.c]+'】'+x.n,'内部价：'+x.p+'｜MOQ：'+x.mq];x.s.forEach(function(r){L.push(r[0]+'：'+r[1])});if(x.o)L.push('可选件：'+x.o);if(x.warn)L.push('⚠'+x.warn);cp(L.join('\n'),btn,'✓ 已复制')}
+/* 分类按钮 */
+var catsEl=document.getElementById('cats');
+['all'].concat(Object.keys(CATS)).forEach(function(k){
+var b=document.createElement('button');b.textContent=k==='all'?'全部':CATS[k];if(k==='all')b.className='on';
+b.onclick=function(){curCat=k;curNeed=null;document.querySelectorAll('#cats button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');document.querySelectorAll('#need button').forEach(function(x){x.classList.remove('on')});render()};
+catsEl.appendChild(b);
+});
+/* 按需求快筛 */
+var needEl=document.getElementById('need');
+NEEDS.forEach(function(nd,i){
+var b=document.createElement('button');b.textContent='💡 '+nd[0];
+b.onclick=function(){curNeed=curNeed===i?null:i;document.querySelectorAll('#need button').forEach(function(x){x.classList.remove('on')});if(curNeed!==null)b.classList.add('on');render()};
+needEl.appendChild(b);
+});
+var qEl=document.getElementById('q'),tmr;
+qEl.addEventListener('input',function(){clearTimeout(tmr);tmr=setTimeout(render,120)});
+render();
+</script>
+</body>
+</html>
